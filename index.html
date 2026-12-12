@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Colegio de Bachilleres del Estado de México - Plantel 54 Teoloyucan" />
+  <meta name="keywords" content="COBAEM, Teoloyucan, Plantel 54, Bachillerato, Estado de México" />
+  <link rel="shortcut icon" href="assets/img/logo-coba.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="ztyle.css" />
+  <title>COBAEM Plantel 54 Teoloyucan</title>
+</head>
+
+<body>
+
+  <!-- Modal de Bienvenida -->
+  <div id="bienvenida"></div>
+  <div id="mensaje">
+    <p>¡Bienvenido!</p>
+    <p>¡Inscríbete con nosotros!</p>
+    <button class="btncon" onclick="cerrarMensaje()">Continuar</button>
+  </div>
+
+  <!-- Encabezado y Navegación Unificada -->
+  <header class="encabezado">
+    <div class="logos">
+      <div class="menu-icon" onclick="toggleMenu()">
+        <img src="assets/img/logo-coba.ico" alt="Menú" />
+      </div>
+      <div class="logoCoba">
+        <img src="assets/img/logo-coba.png" alt="Logo COBAEM" />
+      </div>
+      <div class="logoLetra">
+        <div class="letraUno">Colegio de Bachilleres del Estado de México</div>
+        <div class="letraDos">Plantel 54 Teoloyucan</div>
+      </div>
+      <div class="logoEdomex">
+        <img src="assets/img/logo-edomex.png" alt="Logo Estado de México" />
+      </div>
+    </div>
+
+    <nav class="navigation">
+      <a class="nav ini pagina-actual" href="#inicio" onclick="cambiarSeccion('inicio', this)">Inicio</a>
+      <a class="nav nos" href="#nosotros" onclick="cambiarSeccion('nosotros', this)">Nosotros</a>
+      <a class="nav cap" href="#capacitaciones" onclick="cambiarSeccion('capacitaciones', this)">Capacitaciones</a>
+      <a class="nav rec" href="#recursos" onclick="cambiarSeccion('recursos', this)">Recursos <span class="ocultar">digitales</span></a>
+      <a class="nav ins" href="#inscripciones" onclick="cambiarSeccion('inscripciones', this)">Inscripciones</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= SECCIÓN 1: INICIO ================= -->
+    <section id="seccion-inicio" class="seccion-vista activa">
+      <div class="carrusel-container">
+        <button class="anterior" aria-label="Anterior">&#8592;</button>
+        <div class="carrusel">
+          <div class="slide">
+            <a target="_blank" href="https://www.facebook.com/cobaem.teoloyucan.7/posts/pfbid08iDppUQCQXd7MJXMgysqZQyD2AdKqPHxdgxLFjdPXqcAdkzAEbq3bxBFu9RQKkszl?locale=es_LA">
+              <img src="assets/img/imagen1.jpg" alt="Proyecto de reforestación" />
+              <div class="slide-caption">
+                El proyecto de reforestación tiene colaboración con personal municipal de la dirección de medio ambiente y ecología del municipio de Teoloyucan, integrándose en la carpeta del PROYECTO TRANSVERSAL del COBAEM 54 plantel Teoloyucan.
+              </div>
+            </a>
+          </div>
+          <div class="slide">
+            <a target="_blank" href="https://www.facebook.com/cobaem.teoloyucan.7/posts/pfbid022ci2eT4fgRdTv5f8CkWAwbQeK2AFHAWNFmeiKR4Jo1NY2WNc36bxaB5cVym2URuFl?locale=es_LA">
+              <img src="assets/img/imagen2.jpg" alt="Rehabilitación bordo del río chiquito" />
+              <div class="slide-caption">
+                Incluyendo las acciones en la carpeta PAEC, se inició la reforestación y rehabilitación del bordo del río chiquito en el área perimetral del plantel.
+              </div>
+            </a>
+          </div>
+          <div class="slide">
+            <a target="_blank" href="https://www.facebook.com/cobaem.teoloyucan.7/posts/pfbid0CuKkNr5co77yxqQPwerBBd3yxrzK7hHeyiFKnZR4tiVsMm7eXhAQTsHDAngN1ZW2l?locale=es_LA">
+              <img src="assets/img/imagen3.jpg" alt="Homenaje turno vespertino" />
+              <div class="slide-caption">
+                Para que una bandera flamee en un mástil, es necesario izarla; en el plantel 54 Teoloyucan hacemos el homenaje correspondiente, en donde se da la bienvenida a todos los grupos del turno vespertino.
+              </div>
+            </a>
+          </div>
+          <div class="slide">
+            <a target="_blank" href="https://www.facebook.com/cobaem.teoloyucan.7/posts/pfbid0HXeqvoTsoJZYTsXW2HbyGKpLvPFrpswYfVfsQaLbGNwcRkL9xAU4XoxMoZ17WxhAl?locale=es_LA">
+              <img src="assets/img/imagen4.jpg" alt="Plática motivacional París 2024" />
+              <div class="slide-caption">
+                Tenemos el honor de recibir a Naomi Alejandra Ortiz Méndez, atleta paralímpica que participó en París 2024 en la disciplina de natación, quien brindó una plática motivacional para los alumnos en nuestro plantel.
+              </div>
+            </a>
+          </div>
+        </div>
+        <button class="siguiente" aria-label="Siguiente">&#8594;</button>
+        <!-- Mejora 4: Indicadores (puntitos) del carrusel -->
+        <div class="carrusel-indicadores" id="carruselIndicadores"></div>
+      </div>
+
+      <div class="mensajedos"><span>Inscríbete con nosotros, somos tu mejor opción</span></div>
+
+      <div class="section">
+        <div class="buenas">
+          <div class="sectimag" onclick="showText('Somos una escuela pública del nivel medio superior con un excelente nivel académico.', this)">
+            <img src="assets/img/calidad.png" class="image" alt="Calidad educativa" />
+          </div>
+        </div>
+        <div class="buenas">
+          <div class="sectimag" onclick="showText('Si tienes buen promedio tienes la posibilidad de adquirir una beca con la cual se te descuenta un porcentaje del 25% al 100% de tu pago de reinscripción.', this)">
+            <img src="assets/img/beca.png" class="image" alt="Becas" />
+          </div>
+        </div>
+        <div class="buenas">
+          <div class="sectimag" onclick="showText('Gracias a que estamos incorporados a la SEP y que brindamos una formación académica de calidad a través del Plan de Estudios del Bachillerato General, podrás acceder a cualquier institución de educación superior del país.', this)">
+            <img src="assets/img/crecimiento.png" class="image" alt="Crecimiento académico" />
+          </div>
+        </div>
+        <div class="buenas">
+          <div class="sectimag" onclick="showText('Al concluir tus estudios de nivel medio superior con nosotros obtendrás tu certificado de bachillerato y un diploma que avala la capacitación para el trabajo que elegiste.', this)">
+            <img src="assets/img/diploma.png" class="image" alt="Diploma y certificado" />
+          </div>
+        </div>
+      </div>
+
+      <div id="textoindex">Haz clic sobre cualquiera de las imágenes superiores para conocer nuestros beneficios.</div>
+
+      <div class="mensajedos"><span>Atrévete a conocernos</span></div>
+      <div class="mapa-contenedor">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3754.9232632775825!2d-99.19316102498122!3d19.758414630195656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d2207f9a7ef041%3A0x293abe5f59f7ae9!2sCOLEGIO%20DE%20BACHILLERES%20DEL%20ESTADO%20DE%20M%C3%89XICO!5e0!3m2!1sen!2smx!4v1731566297827!5m2!1sen!2smx" width="100%" height="420" style="border:0; display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+
+    <!-- ================= SECCIÓN 2: NOSOTROS ================= -->
+    <section id="seccion-nosotros" class="seccion-vista">
+      <div class="contenedor-nosotros">
+        <h2 class="titulo-seccion">Nuestra Historia</h2>
+        <p class="textonosotros">El Colegio de Bachilleres del Estado de México es una institución con amplia trayectoria de servicio creada el 28 de junio de 1996 con el fin de ampliar el acceso de la juventud mexiquense al nivel de estudios medio superior.</p>
+        <p class="textonosotros">El 01 de octubre del año 2011, el Lic. Enrique Olascoaga Carbajal, asume la Dirección General del Colegio de Bachilleres del Estado de México. En esa fecha, el Colegio tenía presencia en 53 municipios del Estado y contaba con 51 planteles escolarizados, así como con 18 centros EMSAD. El 07 de noviembre del año 2011 iniciaron operaciones 4 nuevos planteles, siendo estos: Axapusco, Coatepec Harinas, Teoloyucan y Toluca IV.</p>
+        <p class="textonosotros">El plantel 54 de Teoloyucan fue inaugurado el 14 de octubre del 2016 y se encuentra ubicado en Avenida Reforma s/n, Barrio Axalpa; Teoloyucan, Estado de México.</p>
+
+        <!-- Mejora 3: Misión, Visión y Valores -->
+        <div class="grid-institucional">
+          <div class="card-institucional">
+            <h3>🎯 Misión</h3>
+            <p>Impartir educación de nivel medio superior de calidad con un enfoque integral, humanista y científico, formando bachilleres competentes para continuar estudios superiores o incorporarse al sector productivo.</p>
+          </div>
+          <div class="card-institucional">
+            <h3>🔭 Visión</h3>
+            <p>Ser una institución educativa reconocida por su excelencia académica, innovación y compromiso social en el municipio de Teoloyucan y el Estado de México.</p>
+          </div>
+          <div class="card-institucional">
+            <h3>⭐ Valores y Horarios</h3>
+            <p><strong>Valores:</strong> Responsabilidad, respeto, honestidad, equidad y compromiso ambiental.<br><br><strong>Atención Escolar:</strong> Lunes a Viernes de 8:00 a 18:00 hrs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECCIÓN 3: CAPACITACIONES ================= -->
+    <section id="seccion-capacitaciones" class="seccion-vista">
+      <div class="capacitaciones">
+        <a target="_blank" href="https://dgb.sep.gob.mx/storage/recursos/2024/07/ER6ET9FzrW-Laboratorista-Qu%C3%ADmico-Componente-de-Formaci%C3%B3n-Laboral.pdf">
+          <div class="laboratorista">
+            <div class="imagcapac">
+              <img src="assets/img/laboratorista.PNG" alt="Laboratorista Químico" />
+              <div class="piefoto">Laboratorista</div>
+            </div>
+            <div>
+              <p class="textocapacitaciones">Tiene como propósito que el estudiantado desarrolle habilidades para la manipulación de materiales, reactivos y equipo de laboratorio que le permitan responder como auxiliares en los diferentes laboratorios químicos; o continuar con sus estudios en el nivel superior.</p>
+            </div>
+          </div>
+        </a>
+
+        <a target="_blank" href="https://dgb.sep.gob.mx/storage/recursos/2024/07/zGEjtgWvUM-Contabilidad.pdf">
+          <div class="contabilidad">
+            <div class="imagcapac">
+              <img src="assets/img/contador.PNG" alt="Contabilidad" />
+              <div class="piefoto">Contabilidad</div>
+            </div>
+            <div>
+              <p class="textocapacitaciones">Tiene como propósito que el estudiantado desarrolle habilidades para la clasificación de entidades económicas, registros contables, elaboración de estados financieros, cálculo de costos, nómina, contribuciones y el desarrollo del plan de negocios; o continuar con sus estudios en el nivel superior.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= SECCIÓN 4: RECURSOS DIGITALES ================= -->
+    <section id="seccion-recursos" class="seccion-vista">
+      <div class="contentarjetas">
+        <a target="_blank" href="https://www.duolingo.com">
+          <div class="tarjeta uno">
+            <div class="imgrecurso"><img src="assets/img/duolingo.png" alt="Duolingo" /></div>
+            <div class="nomrecurso"><p>Aprende un idioma de manera fácil y divertida con Duolingo</p></div>
+          </div>
+        </a>
+
+        <a target="_blank" href="https://aprende.org/">
+          <div class="tarjeta dos">
+            <div class="imgrecurso"><img src="assets/img/aprende.png" alt="Aprende.org" /></div>
+            <div class="nomrecurso"><p>Realiza un curso de manera gratuita y al concluir obtén tu certificado en aprende.org</p></div>
+          </div>
+        </a>
+
+        <a target="_blank" href="https://es.khanacademy.org/">
+          <div class="tarjeta tre">
+            <div class="imgrecurso"><img src="assets/img/logo-khan.png" alt="Khan Academy" /></div>
+            <div class="nomrecurso"><p>Mejora tus habilidades escolares con Khan Academy</p></div>
+          </div>
+        </a>
+
+        <a target="_blank" href="https://cursa.app/es">
+          <div class="tarjeta cua">
+            <div class="imgrecurso"><img src="assets/img/cursa.png" alt="Cursa" /></div>
+            <div class="nomrecurso"><p>Realiza un curso de manera gratuita y al concluir obtén tu certificado en la aplicación de Cursa</p></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= SECCIÓN 5: INSCRIPCIONES ================= -->
+    <section id="seccion-inscripciones" class="seccion-vista">
+      <div class="conteninscripciones">
+        <button class="buttoninsc" id="toggleButtonuno"> + Convocatoria</button>
+        <div id="infoBoxuno" class="hidden">
+          <p class="letraconvoca">Convocatoria COMIPEMS</p>
+          <iframe class="convoca" src="https://ceneval.edu.mx/examenes-ingreso-exani_i/" width="100%" height="300px" frameborder="0" allowfullscreen>
+            Tu navegador no soporta iframes.
+          </iframe>
+
+          <p class="letraconvoca">Convocatoria 103 MUNICIPIOS</p>
+          <iframe class="convoca" src="https://retys.edomex.gob.mx/cedulainfo/354#" width="100%" height="300px" frameborder="0" allowfullscreen>
+            Tu navegador no soporta iframes.
+          </iframe>
+        </div>
+
+        <button class="buttoninsc" id="toggleButtondos"> + Requisitos</button>
+        <div id="infoBoxdos" class="hidden">
+          <div>
+            <img class="imgrequisitos" src="assets/img/requisitos.PNG" alt="Requisitos de inscripción" />
+          </div>
+        </div>
+
+        <!-- Mejora 5: Calendario / Fechas Clave -->
+        <button class="buttoninsc" id="toggleButtonFechas"> + Fechas Clave y Calendario Escolar</button>
+        <div id="infoBoxFechas" class="hidden">
+          <div class="fechas-grid">
+            <div class="fecha-item">
+              <span class="fecha-badge">Febrero - Marzo</span>
+              <p>Publicación de Convocatoria y Pre-registro de aspirantes de nuevo ingreso.</p>
+            </div>
+            <div class="fecha-item">
+              <span class="fecha-badge">Junio</span>
+              <p>Aplicación de examen de asignación para nivel medio superior.</p>
+            </div>
+            <div class="fecha-item">
+              <span class="fecha-badge">Julio - Agosto</span>
+              <p>Publicación de resultados, entrega de documentos e inscripciones en el plantel.</p>
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: 15px;">
+            <a href="https://cobaem.edomex.gob.mx/" target="_blank" class="btn-calendario">Consultar Portal Oficial COBAEM</a>
+          </div>
+        </div>
+
+        <!-- Mejora 2: Preguntas Frecuentes (FAQ) -->
+        <button class="buttoninsc" id="toggleButtonFaq"> + Preguntas Frecuentes (FAQ)</button>
+        <div id="infoBoxFaq" class="hidden">
+          <div class="faq-lista">
+            <div class="faq-item">
+              <h4>¿Qué turnos maneja el Plantel 54 Teoloyucan?</h4>
+              <p>Contamos con turno Matutino y turno Vespertino para brindar mayor cobertura a los estudiantes de la región.</p>
+            </div>
+            <div class="faq-item">
+              <h4>¿En qué semestre se elige la capacitación para el trabajo?</h4>
+              <p>A partir del tercer semestre los alumnos eligen entre nuestras dos capacitaciones: <strong>Laboratorista Químico</strong> o <strong>Contabilidad</strong>.</p>
+            </div>
+            <div class="faq-item">
+              <h4>¿Cómo funcionan las becas por promedio?</h4>
+              <p>Si mantienes un buen promedio académico, puedes solicitar una beca interna que descuenta desde el 25% hasta el 100% en tu pago de reinscripción semestral, además de ser compatible con la Beca Universal Benito Juárez.</p>
+            </div>
+            <div class="faq-item">
+              <h4>¿El certificado tiene validez oficial?</h4>
+              <p>Sí, estamos incorporados a la SEP bajo el Plan de Estudios del Bachillerato General, por lo que al egresar puedes ingresar a cualquier universidad pública o privada del país.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="buttoninsc" id="toggleButtontres"> + Comunícate con nosotros</button>
+        <div id="infoBoxtres" class="hidden">
+          <div class="redes-inscripcion">
+            <a target="_blank" class="mensajered" href="https://wa.me/5515789219">
+              <img class="imginsc" src="assets/img/whats.png" alt="WhatsApp" />
+              <span>WhatsApp</span>
+            </a>
+            <a target="_blank" class="mensajered" href="https://www.facebook.com/cobaem.teoloyucan.7?locale=es_LA">
+              <img class="imginsc" src="assets/img/face.png" alt="Facebook" />
+              <span>Facebook</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mejora 6: Asistente Virtual con IA para Preguntas -->
+        <div class="ia-chat-contenedor">
+          <div class="ia-chat-header">
+            <div class="ia-avatar">🤖</div>
+            <div>
+              <h3>Asistente Virtual COBAEM 54</h3>
+              <p>¿Tienes dudas sobre inscripciones, becas o capacitaciones? Pregúntame aquí</p>
+            </div>
+          </div>
+
+          <div class="ia-chat-mensajes" id="iaChatMensajes">
+            <div class="ia-msg bot">
+              ¡Hola! Soy el asistente virtual del <strong>COBAEM Plantel 54 Teoloyucan</strong>. ¿En qué te puedo ayudar hoy?
+            </div>
+          </div>
+
+          <div class="ia-sugerencias">
+            <button type="button" onclick="enviarSugerenciaIA('¿Qué capacitaciones ofrecen?')">¿Qué capacitaciones ofrecen?</button>
+            <button type="button" onclick="enviarSugerenciaIA('¿Cómo obtengo una beca?')">¿Cómo obtengo una beca?</button>
+            <button type="button" onclick="enviarSugerenciaIA('¿Dónde está ubicado el plantel?')">¿Dónde está ubicado?</button>
+          </div>
+
+          <form class="ia-chat-form" onsubmit="manejarEnvioIA(event)">
+            <input type="text" id="iaChatInput" placeholder="Escribe tu pregunta aquí..." required autocomplete="off" />
+            <button type="submit" id="iaChatBtn">Enviar</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Mejora 1 y 5: Botones flotantes (Subir y WhatsApp) -->
+  <div class="botones-flotantes">
+    <button id="btnSubir" class="btn-flotante btn-subir" onclick="subirArriba()" title="Subir al inicio" aria-label="Subir">&#8593;</button>
+    <a href="https://wa.me/5515789219?text=Hola,%20me%20gustar%C3%ADa%20pedir%20informes%20sobre%20el%20COBAEM%20Plantel%2054%20Teoloyucan" target="_blank" class="btn-flotante btn-whatsapp" title="Envíanos un WhatsApp" aria-label="WhatsApp">
+      <img src="assets/img/whats.png" alt="WhatsApp" />
+    </a>
+  </div>
+
+  <!-- Pie de página institucional -->
+  <footer>
+    <div class="contenedor">
+      <div class="contacto">
+        <h4>Contacto</h4>
+        <div><a target="_blank" class="contred" href="https://wa.me/5515789219"><img class="imgcont" src="assets/img/whats.png" alt="WhatsApp" /><span>5515789219</span></a></div>
+        <div><a target="_blank" class="contred" href="https://www.facebook.com/cobaem.teoloyucan.7?locale=es_LA"><img class="imgcont" src="assets/img/face.png" alt="Facebook" /><span>Cobaem Teoloyucan</span></a></div>
+        <div><a target="_blank" class="contred" href="https://maps.app.goo.gl/bk9nbbfHAogtWhVv5"><img class="imgcont" src="assets/img/maps.png" alt="Ubicación" /><span>Ubicación</span></a></div>
+      </div>
+    </div>
+    <div class="contenedor">
+      <div class="emergencia">
+        <h4>Contactos de emergencia</h4>
+        <div class="conteme"><a href="tel:5939140025">Seguridad pública: 5939140025</a></div>
+        <div class="conteme"><a href="tel:5939143991">Bomberos: 5939143991</a></div>
+        <div class="conteme"><a href="tel:5556581111">Locatel: 5556581111</a></div>
+      </div>
+    </div>
+    <div class="contenedorfin">
+      <div class="apoyo">
+        <h4>Red de apoyo</h4>
+        <div class="conteapo"><a target="_blank" href="http://www.cij.org.mx/">Centro de Integración Juvenil A.C.</a></div>
+        <div class="conteapo"><a target="_blank" href="https://www.gob.mx/salud%7Cconadic/">Comisión Nacional Contra las Adicciones</a></div>
+        <div class="conteapo"><a target="_blank" href="https://imej.edomex.gob.mx/">Instituto Mexiquense de la Juventud</a></div>
+        <div class="conteapo"><a target="_blank" href="https://salud.edomex.gob.mx/isem/servicios_amigables">Instituto de Salud del Estado de México. Servicios Amigables</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
