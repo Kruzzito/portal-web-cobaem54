@@ -7,9 +7,9 @@ Plataforma web institucional responsiva diseñada y desarrollada para el **Coleg
 Brindar a la comunidad académica (estudiantes, docentes y aspirantes) un canal digital moderno, accesible y de fácil navegación para consultar información institucional, trámites y oferta educativa.
 
 ## ✨ Características Principales
-* **Diseño Responsivo (Mobile-First):** Adaptable a dispositivos móviles, tabletas y computadoras de escritorio.
-* **Arquitectura Modular por Componentes:** Código estructurado y mantenible desarrollado con JavaScript puro, sin dependencias de frameworks pesados.
-* **Enfoque en Accesibilidad y UX:** Navegación intuitiva orientada a todo tipo de usuarios de la comunidad escolar.
+* **Arquitectura Dinámica Basada en Datos (`data.json`):** Separación de contenido y lógica de presentación; la información institucional se renderiza dinámicamente desde un archivo JSON centralizado.
+* **Carrusel Multimedia Dinámico:** Galería alimentada automáticamente desde `assets/carrusel`.
+* **Diseño Responsivo (Mobile-First):** Adaptable a dispositivos móviles, tabletas y computadoras de escritorio sin dependencias de frameworks externos.
 
 ## 🛠️ Tecnologías Utilizadas
 * **Frontend:** HTML5, CSS3, JavaScript (ES6+ / Vanilla JS)
@@ -18,7 +18,8 @@ Brindar a la comunidad académica (estudiantes, docentes y aspirantes) un canal 
 
 ## 📂 Estructura del Proyecto
 ```text
-├── index.html          # Página principal
+├── index.html          # Estructura principal
 ├── ztyle.css           # Hojas de estilo y diseño responsivo
-├── app.js              # Lógica y componentes modulares
-└── assets/             # Imágenes, logotipos y recursos multimedia
+├── app.js              # Lógica, renderizado dinámico y componentes modulares
+├── data.json           # Base de datos centralizada del contenido del portal
+└── assets/             # Recursos multimedia, logotipos y carpeta carrusel/
