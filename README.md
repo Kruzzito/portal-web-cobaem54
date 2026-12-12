@@ -1,4 +1,5 @@
 # 🏫 Portal Web Institucional - COBAEM Plantel 54
+🌐 **Demo en vivo:** [https://kruzzito.github.io/portal-web-cobaem54/](https://kruzzito.github.io/portal-web-cobaem54/)
 
 Plataforma web institucional responsiva diseñada y desarrollada para el **Colegio de Bachilleres del Estado de México (COBAEM) - Plantel 54, Teoloyucan**, como proyecto de estadía profesional.
 
