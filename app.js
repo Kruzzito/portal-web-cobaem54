@@ -1,32 +1,23 @@
 /* ==========================================================================
-   1. MODAL DE BIENVENIDA (antes saludo.js)
+   VARIABLES GLOBALES Y CARGA DE DATA.JSON
    ========================================================================== */
-function cerrarMensaje() {
-    try {
-        const mensaje = document.getElementById("mensaje");
-        const bienvenida = document.getElementById("bienvenida");
-        if (mensaje) mensaje.style.display = "none";
-        if (bienvenida) bienvenida.style.display = "none";
-        sessionStorage.setItem("bienvenidaVista", "true");
-    } catch (err) {
-        console.error("Error al cerrar el mensaje de bienvenida:", err);
-    }
-}
+let datosSitio = null;
 
-window.addEventListener("DOMContentLoaded", () => {
+window.addEventListener("DOMContentLoaded", async () => {
     try {
         if (sessionStorage.getItem("bienvenidaVista") === "true") {
             cerrarMensaje();
         }
 
-        // Permitir abrir una sección directamente si viene en el hash de la URL (#nosotros, #capacitaciones, etc.)
+        await cargarYRenderizarDatos();
+
+        // Abrir sección directamente si viene en el hash de la URL (#nosotros, #capacitaciones, etc.)
         const hashActual = window.location.hash.replace("#", "");
         if (hashActual && document.getElementById("seccion-" + hashActual)) {
             const enlace = document.querySelector(`.navigation a[href="#${hashActual}"]`);
             cambiarSeccion(hashActual, enlace);
         }
 
-        inicializarCarrusel();
         inicializarAcordeones();
         inicializarBotonSubir();
     } catch (err) {
@@ -34,87 +25,359 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-/* ==========================================================================
-   2. MENÚ RESPONSIVO Y CAMBIO DE SECCIONES (antes menu.js)
-   ========================================================================== */
-function toggleMenu() {
+async function cargarYRenderizarDatos() {
     try {
-        const navLinks = document.querySelector('.navigation');
-        if (navLinks) {
-            navLinks.classList.toggle('active');
-        }
-    } catch (err) {
-        console.error("Error al alternar el menú:", err);
+        const resp = await fetch("data.json?v=" + Date.now());
+        if (!resp.ok) throw new Error("No se pudo cargar data.json");
+        datosSitio = await resp.json();
+
+        renderizarPlantel(datosSitio.plantel);
+        await renderizarCarruselDinamico(datosSitio.carrusel || []);
+        renderizarBeneficios(datosSitio.beneficios || []);
+        renderizarNosotros(datosSitio.nosotros);
+        renderizarCapacitaciones(datosSitio.capacitaciones || []);
+        renderizarRecursos(datosSitio.recursosDigitales || []);
+        renderizarInscripciones(datosSitio.inscripciones, datosSitio.contactoYFooter);
+        renderizarFooterYFlotante(datosSitio.contactoYFooter);
+    } catch (error) {
+        console.error("Error leyendo data.json:", error);
     }
+}
+
+/* ==========================================================================
+   RENDERIZADO DE CADA SECCIÓN DESDE DATA.JSON
+   ========================================================================== */
+function renderizarPlantel(plantel) {
+    if (!plantel) return;
+    const elInst = document.getElementById("headerInstitucion");
+    const elPlan = document.getElementById("headerPlantel");
+    const elCin1 = document.getElementById("cintilloSuperior");
+    const elCin2 = document.getElementById("cintilloMapa");
+    const elMapa = document.querySelector("#mapaContainer iframe");
+
+    if (elInst && plantel.nombreInstitucion) elInst.textContent = plantel.nombreInstitucion;
+    if (elPlan && plantel.nombrePlantel) elPlan.textContent = plantel.nombrePlantel;
+    if (elCin1 && plantel.cintilloSuperior) elCin1.textContent = plantel.cintilloSuperior;
+    if (elCin2 && plantel.cintilloMapa) elCin2.textContent = plantel.cintilloMapa;
+    if (elMapa && plantel.mapaEmbedUrl) elMapa.src = plantel.mapaEmbedUrl;
+}
+
+// Detecta si una imagen existe en assets/carrusel/
+function verificarImagenExiste(url) {
+    return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = url;
+    });
+}
+
+async function renderizarCarruselDinamico(slidesConfigurados) {
+    const contenedorSlides = document.getElementById("carruselSlides");
+    if (!contenedorSlides) return;
+
+    const listaFinal = [...slidesConfigurados];
+    const rutasRegistradas = new Set(
+        listaFinal.map(s => s.imagen.toLowerCase())
+    );
+
+    // Escanea automáticamente imágenes adicionales en assets/carrusel/
+    // Soporta nombres como imagen1.jpg..imagen20.jpg o 1.jpg..20.jpg (.jpg, .jpeg, .png, .webp)
+    const prefijos = ["imagen", ""];
+    const extensiones = ["jpg", "jpeg", "png", "webp"];
+    const promesasBusqueda = [];
+
+    for (let i = 1; i <= 20; i++) {
+        for (const pref of prefijos) {
+            for (const ext of extensiones) {
+                const rutaCandidata = `assets/carrusel/${pref}${i}.${ext}`;
+                if (!rutasRegistradas.has(rutaCandidata.toLowerCase())) {
+                    promesasBusqueda.push(
+                        verificarImagenExiste(rutaCandidata).then(existe => (existe ? rutaCandidata : null))
+                    );
+                }
+            }
+        }
+    }
+
+    const encontradas = (await Promise.all(promesasBusqueda)).filter(Boolean);
+    encontradas.forEach((ruta, idx) => {
+        listaFinal.push({
+            imagen: ruta,
+            alt: `Actividad escolar ${listaFinal.length + idx + 1}`,
+            descripcion: "",
+            url: ""
+        });
+    });
+
+    contenedorSlides.innerHTML = listaFinal.map(slide => {
+        const pie = slide.descripcion ? `<div class="slide-caption">${slide.descripcion}</div>` : "";
+        const contenidoImg = `<img src="${slide.imagen}" alt="${slide.alt || 'Imagen del plantel'}" />${pie}`;
+        return `
+            <div class="slide">
+                ${slide.url ? `<a target="_blank" href="${slide.url}">${contenidoImg}</a>` : contenidoImg}
+            </div>
+        `;
+    }).join("");
+
+    inicializarCarrusel();
+}
+
+function renderizarBeneficios(beneficios) {
+    const contenedor = document.getElementById("beneficiosContainer");
+    if (!contenedor) return;
+
+    contenedor.innerHTML = beneficios.map((item) => `
+        <div class="buenas">
+            <div class="sectimag" data-mensaje="${item.mensaje.replace(/"/g, '&quot;')}">
+                <img src="${item.imagen}" class="image" alt="${item.alt || 'Beneficio'}" />
+            </div>
+        </div>
+    `).join("");
+
+    contenedor.querySelectorAll(".sectimag").forEach(tarjeta => {
+        tarjeta.addEventListener("click", function () {
+            showText(this.getAttribute("data-mensaje"), this);
+        });
+    });
+}
+
+function renderizarNosotros(nosotros) {
+    const contenedor = document.getElementById("nosotrosContainer");
+    if (!contenedor || !nosotros) return;
+
+    const parrafosHtml = (nosotros.parrafos || [])
+        .map(p => `<p class="textonosotros">${p}</p>`)
+        .join("");
+
+    contenedor.innerHTML = `
+        <h2 class="titulo-seccion">${nosotros.titulo || "Nuestra Historia"}</h2>
+        ${parrafosHtml}
+        <div class="grid-institucional">
+            <div class="card-institucional">
+                <h3>🎯 Misión</h3>
+                <p>${nosotros.mision || ""}</p>
+            </div>
+            <div class="card-institucional">
+                <h3>🔭 Visión</h3>
+                <p>${nosotros.vision || ""}</p>
+            </div>
+            <div class="card-institucional">
+                <h3>⭐ Valores y Horarios</h3>
+                <p><strong>Valores:</strong> ${nosotros.valores || ""}<br><br><strong>Atención Escolar:</strong> ${nosotros.horarioAtencion || ""}</p>
+            </div>
+        </div>
+    `;
+}
+
+function renderizarCapacitaciones(capacitaciones) {
+    const contenedor = document.getElementById("capacitacionesContainer");
+    if (!contenedor) return;
+
+    contenedor.innerHTML = capacitaciones.map(cap => `
+        <a target="_blank" href="${cap.pdfUrl || '#'}">
+            <div class="${cap.claseCss || 'laboratorista'}">
+                <div class="imagcapac">
+                    <img src="${cap.imagen}" alt="${cap.nombre}" />
+                    <div class="piefoto">${cap.nombre}</div>
+                </div>
+                <div>
+                    <p class="textocapacitaciones">${cap.descripcion}</p>
+                </div>
+            </div>
+        </a>
+    `).join("");
+}
+
+function renderizarRecursos(recursos) {
+    const contenedor = document.getElementById("recursosContainer");
+    if (!contenedor) return;
+
+    const clasesOrden = ["uno", "dos", "tre", "cua"];
+    contenedor.innerHTML = recursos.map((rec, idx) => `
+        <a target="_blank" href="${rec.url}">
+            <div class="tarjeta ${clasesOrden[idx % clasesOrden.length]}">
+                <div class="imgrecurso"><img src="${rec.logo}" alt="${rec.nombre || 'Recurso digital'}" /></div>
+                <div class="nomrecurso"><p>${rec.descripcion}</p></div>
+            </div>
+        </a>
+    `).join("");
+}
+
+function renderizarInscripciones(inscripciones, contacto) {
+    if (!inscripciones) return;
+
+    // 1. Convocatorias
+    const boxUno = document.getElementById("infoBoxuno");
+    if (boxUno) {
+        boxUno.innerHTML = (inscripciones.convocatorias || []).map(conv => `
+            <p class="letraconvoca">${conv.titulo}</p>
+            <iframe class="convoca" src="${conv.iframeUrl}" width="100%" height="300px" frameborder="0" allowfullscreen>
+                Tu navegador no soporta iframes.
+            </iframe>
+        `).join("");
+    }
+
+    // 2. Requisitos
+    const boxDos = document.getElementById("infoBoxdos");
+    if (boxDos && inscripciones.imagenRequisitos) {
+        boxDos.innerHTML = `
+            <div>
+                <img class="imgrequisitos" src="${inscripciones.imagenRequisitos}" alt="Requisitos de inscripción" />
+            </div>
+        `;
+    }
+
+    // 3. Fechas clave
+    const boxFechas = document.getElementById("infoBoxFechas");
+    if (boxFechas) {
+        const itemsFechas = (inscripciones.fechasClave || []).map(f => `
+            <div class="fecha-item">
+                <span class="fecha-badge">${f.periodo}</span>
+                <p>${f.descripcion}</p>
+            </div>
+        `).join("");
+
+        boxFechas.innerHTML = `
+            <div class="fechas-grid">${itemsFechas}</div>
+            ${inscripciones.urlCalendarioOficial ? `
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="${inscripciones.urlCalendarioOficial}" target="_blank" class="btn-calendario">Consultar Portal Oficial COBAEM</a>
+                </div>
+            ` : ""}
+        `;
+    }
+
+    // 4. Preguntas Frecuentes (FAQ)
+    const boxFaq = document.getElementById("infoBoxFaq");
+    if (boxFaq) {
+        const itemsFaq = (inscripciones.preguntasFrecuentes || []).map(faq => `
+            <div class="faq-item">
+                <h4>${faq.pregunta}</h4>
+                <p>${faq.respuesta}</p>
+            </div>
+        `).join("");
+
+        boxFaq.innerHTML = `<div class="faq-lista">${itemsFaq}</div>`;
+    }
+
+    // 5. Comunícate con nosotros
+    const boxTres = document.getElementById("infoBoxtres");
+    if (boxTres && contacto) {
+        const waLimpio = (contacto.whatsappNumero || "").replace(/\D/g, "");
+        boxTres.innerHTML = `
+            <div class="redes-inscripcion">
+                <a target="_blank" class="mensajered" href="https://wa.me/${waLimpio}">
+                    <img class="imginsc" src="assets/img/whats.png" alt="WhatsApp" />
+                    <span>WhatsApp (${contacto.whatsappNumero})</span>
+                </a>
+                <a target="_blank" class="mensajered" href="${contacto.facebookUrl}">
+                    <img class="imginsc" src="assets/img/face.png" alt="Facebook" />
+                    <span>Facebook</span>
+                </a>
+            </div>
+        `;
+    }
+}
+
+function renderizarFooterYFlotante(contacto) {
+    if (!contacto) return;
+    const waLimpio = (contacto.whatsappNumero || "").replace(/\D/g, "");
+
+    // Actualizar botón flotante de WhatsApp
+    const btnWa = document.getElementById("btnWhatsappFlotante");
+    if (btnWa) {
+        const textoEncoded = encodeURIComponent(contacto.whatsappMensajeFlotante || "Hola, solicito informes");
+        btnWa.href = `https://wa.me/${waLimpio}?text=${textoEncoded}`;
+    }
+
+    // Actualizar Footer completo
+    const footer = document.getElementById("footerContainer");
+    if (!footer) return;
+
+    const emergenciasHtml = (contacto.emergencias || []).map(em => `
+        <div class="conteme"><a href="tel:${em.telefono}">${em.nombre}: ${em.telefono}</a></div>
+    `).join("");
+
+    const apoyoHtml = (contacto.redApoyo || []).map(ap => `
+        <div class="conteapo"><a target="_blank" href="${ap.url}">${ap.nombre}</a></div>
+    `).join("");
+
+    footer.innerHTML = `
+        <div class="contenedor">
+            <div class="contacto">
+                <h4>Contacto</h4>
+                <div><a target="_blank" class="contred" href="https://wa.me/${waLimpio}"><img class="imgcont" src="assets/img/whats.png" alt="WhatsApp" /><span>${contacto.whatsappNumero}</span></a></div>
+                <div><a target="_blank" class="contred" href="${contacto.facebookUrl}"><img class="imgcont" src="assets/img/face.png" alt="Facebook" /><span>${contacto.facebookNombre}</span></a></div>
+                <div><a target="_blank" class="contred" href="${contacto.ubicacionMapsUrl}"><img class="imgcont" src="assets/img/maps.png" alt="Ubicación" /><span>Ubicación</span></a></div>
+            </div>
+        </div>
+        <div class="contenedor">
+            <div class="emergencia">
+                <h4>Contactos de emergencia</h4>
+                ${emergenciasHtml}
+            </div>
+        </div>
+        <div class="contenedorfin">
+            <div class="apoyo">
+                <h4>Red de apoyo</h4>
+                ${apoyoHtml}
+            </div>
+        </div>
+    `;
+}
+
+/* ==========================================================================
+   MODAL DE BIENVENIDA, MENÚ, CARRUSEL, ACORDEONES Y CHAT IA
+   ========================================================================== */
+function cerrarMensaje() {
+    const mensaje = document.getElementById("mensaje");
+    const bienvenida = document.getElementById("bienvenida");
+    if (mensaje) mensaje.style.display = "none";
+    if (bienvenida) bienvenida.style.display = "none";
+    sessionStorage.setItem("bienvenidaVista", "true");
+}
+
+function toggleMenu() {
+    const navLinks = document.querySelector('.navigation');
+    if (navLinks) navLinks.classList.toggle('active');
 }
 
 function cambiarSeccion(nombreSeccion, elementoEnlace) {
-    try {
-        // Ocultar todas las secciones
-        document.querySelectorAll('.seccion-vista').forEach(sec => {
-            sec.classList.remove('activa');
-        });
+    document.querySelectorAll('.seccion-vista').forEach(sec => sec.classList.remove('activa'));
 
-        // Mostrar la sección seleccionada
-        const seccionDestino = document.getElementById('seccion-' + nombreSeccion);
-        if (seccionDestino) {
-            seccionDestino.classList.add('activa');
-        }
+    const seccionDestino = document.getElementById('seccion-' + nombreSeccion);
+    if (seccionDestino) seccionDestino.classList.add('activa');
 
-        // Actualizar clase activa en los botones del menú
-        document.querySelectorAll('.navigation .nav').forEach(nav => {
-            nav.classList.remove('pagina-actual');
-        });
-        if (elementoEnlace) {
-            elementoEnlace.classList.add('pagina-actual');
-        }
+    document.querySelectorAll('.navigation .nav').forEach(nav => nav.classList.remove('pagina-actual'));
+    if (elementoEnlace) elementoEnlace.classList.add('pagina-actual');
 
-        // Actualizar hash de URL sin recargar
-        if (window.location.hash !== "#" + nombreSeccion) {
-            history.replaceState(null, null, "#" + nombreSeccion);
-        }
-
-        // Cerrar menú móvil si estaba abierto y subir suavemente al inicio
-        const navLinks = document.querySelector('.navigation');
-        if (navLinks && navLinks.classList.contains('active')) {
-            navLinks.classList.remove('active');
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch (err) {
-        console.error("Error al cambiar de sección:", err);
+    if (window.location.hash !== "#" + nombreSeccion) {
+        history.replaceState(null, null, "#" + nombreSeccion);
     }
+
+    const navLinks = document.querySelector('.navigation');
+    if (navLinks && navLinks.classList.contains('active')) navLinks.classList.remove('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* ==========================================================================
-   3. CARRUSEL DE NOTICIAS + INDICADORES (antes carrusel.js)
-   ========================================================================== */
 let slides = [];
 let contador = 0;
 let intervaloCarrusel = null;
 
 function mostrarSlide(indice) {
-    try {
-        if (!slides || slides.length === 0) return;
+    if (!slides || slides.length === 0) return;
+    slides[contador].classList.remove('activa');
+    contador = (indice + slides.length) % slides.length;
+    slides[contador].classList.add('activa');
 
-        slides[contador].classList.remove('activa');
-        contador = (indice + slides.length) % slides.length;
-        slides[contador].classList.add('activa');
-
-        // Sincronizar puntitos indicadores
-        const indicadores = document.querySelectorAll('#carruselIndicadores .indicador-punto');
-        indicadores.forEach((punto, idx) => {
-            punto.classList.toggle('activo', idx === contador);
-        });
-    } catch (err) {
-        console.error("Error al mostrar diapositiva:", err);
-    }
+    const indicadores = document.querySelectorAll('#carruselIndicadores .indicador-punto');
+    indicadores.forEach((punto, idx) => punto.classList.toggle('activo', idx === contador));
 }
 
 function iniciarAutoplay() {
     clearInterval(intervaloCarrusel);
-    intervaloCarrusel = setInterval(() => {
-        mostrarSlide(contador + 1);
-    }, 8000);
+    intervaloCarrusel = setInterval(() => mostrarSlide(contador + 1), 8000);
 }
 
 function inicializarCarrusel() {
@@ -130,14 +393,13 @@ function inicializarCarrusel() {
     const contenedor = document.querySelector('.carrusel-container');
     const contenedorIndicadores = document.getElementById('carruselIndicadores');
 
-    // Crear indicadores (puntitos) dinámicamente
     if (contenedorIndicadores) {
         contenedorIndicadores.innerHTML = '';
         slides.forEach((_, idx) => {
             const punto = document.createElement('button');
             punto.type = 'button';
             punto.className = 'indicador-punto' + (idx === 0 ? ' activo' : '');
-            punto.setAttribute('aria-label', `Ir a noticia ${idx + 1}`);
+            punto.setAttribute('aria-label', `Ir a imagen ${idx + 1}`);
             punto.addEventListener('click', () => {
                 mostrarSlide(idx);
                 iniciarAutoplay();
@@ -147,30 +409,26 @@ function inicializarCarrusel() {
     }
 
     if (btnAnterior) {
-        btnAnterior.addEventListener('click', () => {
+        btnAnterior.onclick = () => {
             mostrarSlide(contador - 1);
             iniciarAutoplay();
-        });
+        };
     }
 
     if (btnSiguiente) {
-        btnSiguiente.addEventListener('click', () => {
+        btnSiguiente.onclick = () => {
             mostrarSlide(contador + 1);
             iniciarAutoplay();
-        });
+        };
     }
 
     if (contenedor) {
-        contenedor.addEventListener('mouseenter', () => clearInterval(intervaloCarrusel));
-        contenedor.addEventListener('mouseleave', iniciarAutoplay);
+        contenedor.onmouseenter = () => clearInterval(intervaloCarrusel);
+        contenedor.onmouseleave = iniciarAutoplay;
 
-        // Soporte táctil para deslizar en celulares
         let toqueInicioX = 0;
-        contenedor.addEventListener('touchstart', (e) => {
-            toqueInicioX = e.changedTouches[0].screenX;
-        }, { passive: true });
-
-        contenedor.addEventListener('touchend', (e) => {
+        contenedor.ontouchstart = (e) => { toqueInicioX = e.changedTouches[0].screenX; };
+        contenedor.ontouchend = (e) => {
             const toqueFinX = e.changedTouches[0].screenX;
             if (toqueInicioX - toqueFinX > 50) {
                 mostrarSlide(contador + 1);
@@ -179,36 +437,20 @@ function inicializarCarrusel() {
                 mostrarSlide(contador - 1);
                 iniciarAutoplay();
             }
-        }, { passive: true });
+        };
     }
 
     iniciarAutoplay();
 }
 
-/* ==========================================================================
-   4. TEXTO INTERACTIVO DE BENEFICIOS (antes texto.js)
-   ========================================================================== */
 function showText(text, elemento) {
-    try {
-        const cajaTexto = document.getElementById('textoindex');
-        if (cajaTexto) {
-            cajaTexto.innerText = text;
-        }
+    const cajaTexto = document.getElementById('textoindex');
+    if (cajaTexto) cajaTexto.innerText = text;
 
-        document.querySelectorAll('.sectimag').forEach(item => {
-            item.classList.remove('seleccionado');
-        });
-        if (elemento) {
-            elemento.classList.add('seleccionado');
-        }
-    } catch (err) {
-        console.error("Error al mostrar texto de beneficio:", err);
-    }
+    document.querySelectorAll('.sectimag').forEach(item => item.classList.remove('seleccionado'));
+    if (elemento) elemento.classList.add('seleccionado');
 }
 
-/* ==========================================================================
-   5. ACORDEÓN DE INSCRIPCIONES, FECHAS Y FAQ (antes menuinscripciones.js)
-   ========================================================================== */
 function configurarBotonAcordeon(idBoton, idCaja, textoBase) {
     const boton = document.getElementById(idBoton);
     const caja = document.getElementById(idCaja);
@@ -234,9 +476,6 @@ function inicializarAcordeones() {
     configurarBotonAcordeon("toggleButtontres", "infoBoxtres", "Comunícate con nosotros");
 }
 
-/* ==========================================================================
-   6. BOTÓN FLOTANTE SUBIR AL INICIO
-   ========================================================================== */
 function subirArriba() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -246,85 +485,59 @@ function inicializarBotonSubir() {
     if (!btnSubir) return;
 
     window.addEventListener("scroll", () => {
-        if (window.scrollY > 250) {
-            btnSubir.classList.add("visible");
-        } else {
-            btnSubir.classList.remove("visible");
-        }
+        btnSubir.classList.toggle("visible", window.scrollY > 250);
     }, { passive: true });
 }
 
 /* ==========================================================================
-   7. ASISTENTE VIRTUAL CON IA (PREGUNTAS Y RESPUESTAS COBAEM 54)
+   ASISTENTE VIRTUAL CON IA ALIMENTADO DINÁMICAMENTE CON DATA.JSON
    ========================================================================== */
-const CONTEXTO_COBAEM_54 = `
-Eres el Asistente Virtual oficial del COBAEM Plantel 54 Teoloyucan (Colegio de Bachilleres del Estado de México).
-Responde siempre en español de forma amable, clara, breve y útil para estudiantes, aspirantes y padres de familia.
-Información clave del plantel:
-- Ubicación: Avenida Reforma s/n, Barrio Axalpa, Teoloyucan, Estado de México (inaugurado el 14 de octubre de 2016).
-- Teléfono / WhatsApp de contacto: 5515789219.
-- Facebook oficial: Cobaem Teoloyucan.
-- Nivel educativo: Bachillerato General incorporado a la SEP (validez oficial para ingresar a cualquier universidad del país). Al concluir obtienen certificado de bachillerato y diploma de capacitación para el trabajo.
-- Turnos: Matutino y Vespertino.
-- Capacitaciones para el trabajo (se eligen a partir del 3er semestre):
-  1) Laboratorista Químico: manejo de materiales, reactivos y equipo de laboratorio para auxiliar en laboratorios químicos o continuar estudios superiores.
-  2) Contabilidad: clasificación de entidades económicas, registros contables, estados financieros, costos, nómina, contribuciones y plan de negocios.
-- Becas: Por buen promedio académico se puede obtener beca interna con descuento del 25% al 100% en el pago de reinscripción semestral, además de ser compatible con becas federales como Benito Juárez.
-- Convocatorias / Inscripciones: COMIPEMS / EXANI-I y Convocatoria 103 Municipios del Estado de México. Fechas habituales: pre-registro febrero-marzo, examen en junio, resultados e inscripción julio-agosto. Horario de atención escolar: lunes a viernes de 8:00 a 18:00 hrs.
-- Contactos de emergencia: Seguridad pública 5939140025, Bomberos 5939143991, Locatel 5556581111.
-
-Si te preguntan algo que no sabes con certeza o que requiere trámites específicos del plantel, invítalos a comunicarse al WhatsApp 5515789219 o acudir al plantel en horario escolar.
-`;
+function construirContextoIA() {
+    if (!datosSitio) {
+        return "Eres el Asistente Virtual del COBAEM Plantel 54 Teoloyucan.";
+    }
+    return `Eres el Asistente Virtual oficial del ${datosSitio.plantel?.nombreInstitucion} - ${datosSitio.plantel?.nombrePlantel}.
+Responde siempre en español de forma amable, clara y breve usando únicamente los datos oficiales del plantel:
+${JSON.stringify(datosSitio)}`;
+}
 
 function obtenerRespuestaLocalInteligente(pregunta) {
     const q = pregunta.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const wa = datosSitio?.contactoYFooter?.whatsappNumero || "5515789219";
 
-    if (q.includes("capacitacion") || q.includes("laboratorista") || q.includes("contabilidad") || q.includes("carrera") || q.includes("taller")) {
-        return "En el <strong>COBAEM Plantel 54 Teoloyucan</strong> contamos con dos capacitaciones para el trabajo (se eligen a partir del 3er semestre):<br>• <strong>Laboratorista Químico</strong><br>• <strong>Contabilidad</strong><br>Al egresar obtienes tu certificado de bachillerato y un diploma que avala tu capacitación.";
-    }
-    if (q.includes("beca") || q.includes("promedio") || q.includes("descuento") || q.includes("reinscripcion")) {
-        return "Si mantienes un buen promedio, puedes tramitar una <strong>beca interna</strong> con descuento del <strong>25% al 100%</strong> en tu pago de reinscripción semestral. También puedes consultar convocatorias de becas federales vigentes.";
-    }
-    if (q.includes("ubicacion") || q.includes("donde") || q.includes("direccion") || q.includes("mapa") || q.includes("llegar")) {
-        return "El Plantel 54 se encuentra en <strong>Avenida Reforma s/n, Barrio Axalpa, Teoloyucan, Estado de México</strong>. Puedes consultar el mapa en la sección de Inicio.";
-    }
-    if (q.includes("requisito") || q.includes("inscrib") || q.includes("convocatoria") || q.includes("comipems") || q.includes("103") || q.includes("fecha")) {
-        return "Puedes revisar los detalles en los apartados <strong>+ Convocatoria</strong>, <strong>+ Requisitos</strong> y <strong>+ Fechas Clave</strong> aquí mismo en Inscripciones. Para asesoría directa, escríbenos al WhatsApp <strong>5515789219</strong>.";
-    }
-    if (q.includes("turno") || q.includes("horario") || q.includes("hora")) {
-        return "Contamos con turnos <strong>Matutino</strong> y <strong>Vespertino</strong>. El horario de atención escolar es de <strong>lunes a viernes de 8:00 a 18:00 hrs</strong>.";
-    }
-    if (q.includes("telefono") || q.includes("whatsapp") || q.includes("contacto") || q.includes("facebook")) {
-        return "Puedes comunicarte al WhatsApp <strong>5515789219</strong> o buscar nuestra página oficial en Facebook como <strong>Cobaem Teoloyucan</strong>.";
+    // Buscar coincidencia directa en las Preguntas Frecuentes de data.json
+    const faqs = datosSitio?.inscripciones?.preguntasFrecuentes || [];
+    for (const item of faqs) {
+        const pregNorm = item.pregunta.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        const palabrasClave = pregNorm.split(" ").filter(p => p.length > 4);
+        if (palabrasClave.some(palabra => q.includes(palabra))) {
+            return `<strong>${item.pregunta}</strong><br>${item.respuesta}`;
+        }
     }
 
-    return "Gracias por tu pregunta sobre el <strong>COBAEM Plantel 54 Teoloyucan</strong>. Para información detallada sobre trámites o inscripciones, te invitamos a revisar las secciones de esta página o comunicarte al WhatsApp <strong>5515789219</strong> (lunes a viernes de 8:00 a 18:00 hrs).";
+    if (q.includes("capacitacion") || q.includes("laboratorista") || q.includes("contabilidad") || q.includes("carrera")) {
+        const caps = (datosSitio?.capacitaciones || []).map(c => `<strong>${c.nombre}</strong>`).join(" y ");
+        return `Ofrecemos las siguientes capacitaciones para el trabajo: ${caps}. Puedes ver su plan de estudios en la sección <strong>Capacitaciones</strong>.`;
+    }
+    if (q.includes("ubicacion") || q.includes("donde") || q.includes("direccion")) {
+        return `${datosSitio?.nosotros?.parrafos?.slice(-1)[0] || "Nos ubicamos en Teoloyucan, Estado de México."}`;
+    }
+    if (q.includes("telefono") || q.includes("whatsapp") || q.includes("contacto")) {
+        return `Nuestro WhatsApp de atención es <strong>${wa}</strong> y nuestro Facebook oficial es <strong>${datosSitio?.contactoYFooter?.facebookNombre || "Cobaem Teoloyucan"}</strong>.`;
+    }
+
+    return `Gracias por tu consulta sobre el <strong>${datosSitio?.plantel?.nombrePlantel || "Plantel 54 Teoloyucan"}</strong>. Para atención personalizada comunícate al WhatsApp <strong>${wa}</strong> (${datosSitio?.nosotros?.horarioAtencion || "Lunes a Viernes"}).`;
 }
 
 async function consultarGeminiIA(pregunta) {
-    // Si el usuario o entorno define una API key global en window.GEMINI_API_KEY, se consulta la API;
-    // de lo contrario, se usa la respuesta inteligente local sin fallar.
     const apiKey = typeof window !== "undefined" && window.GEMINI_API_KEY ? window.GEMINI_API_KEY : "";
-
-    if (!apiKey) {
-        return obtenerRespuestaLocalInteligente(pregunta);
-    }
+    if (!apiKey) return obtenerRespuestaLocalInteligente(pregunta);
 
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
     const payload = {
-        systemInstruction: {
-            parts: [{ text: CONTEXTO_COBAEM_54 }]
-        },
-        contents: [
-            {
-                role: "user",
-                parts: [{ text: pregunta }]
-            }
-        ],
-        generationConfig: {
-            temperature: 0.4,
-            maxOutputTokens: 300
-        }
+        systemInstruction: { parts: [{ text: construirContextoIA() }] },
+        contents: [{ role: "user", parts: [{ text: pregunta }] }],
+        generationConfig: { temperature: 0.4, maxOutputTokens: 300 }
     };
 
     const respuesta = await fetch(endpoint, {
@@ -333,19 +546,10 @@ async function consultarGeminiIA(pregunta) {
         body: JSON.stringify(payload)
     });
 
-    if (!respuesta.ok) {
-        throw new Error(`Error HTTP ${respuesta.status}`);
-    }
-
+    if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
     const data = await respuesta.json();
     const textoIA = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    return textoIA ? formatearTextoChat(textoIA) : obtenerRespuestaLocalInteligente(pregunta);
-}
-
-function formatearTextoChat(texto) {
-    return texto
-        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-        .replace(/\n/g, "<br>");
+    return textoIA ? textoIA.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>") : obtenerRespuestaLocalInteligente(pregunta);
 }
 
 function agregarMensajeChat(texto, remitente, esTemporal = false) {
@@ -381,7 +585,6 @@ async function procesarPreguntaIA(textoPregunta) {
         if (escribiendo) escribiendo.remove();
         agregarMensajeChat(respuestaFinal, "bot");
     } catch (err) {
-        console.warn("Usando respuesta alternativa del asistente:", err);
         const escribiendo = document.getElementById("iaMensajeEscribiendo");
         if (escribiendo) escribiendo.remove();
         agregarMensajeChat(obtenerRespuestaLocalInteligente(limpia), "bot");
@@ -394,9 +597,7 @@ async function procesarPreguntaIA(textoPregunta) {
 function manejarEnvioIA(event) {
     event.preventDefault();
     const input = document.getElementById("iaChatInput");
-    if (input) {
-        procesarPreguntaIA(input.value);
-    }
+    if (input) procesarPreguntaIA(input.value);
 }
 
 function enviarSugerenciaIA(preguntaSugerida) {
