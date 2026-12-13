@@ -1,6 +1,6 @@
 # 🏫 COBAEM Plantel 54 Teoloyucan — Portal Institucional
 
-🌐 **Demo en vivo:** [https://kruzzito.github.io/cobaem-plantel54-portal-web/](https://kruzzito.github.io/cobaem-plantel54-portal-web/)
+🌐 **Demo en vivo:** [Ir al sitio](https://kruzzito.github.io/cobaem-plantel54-portal-web/)
 
 Portal web institucional y guía informativa para aspirantes, estudiantes y comunidad del Colegio de Bachilleres del Estado de México (COBAEM) Plantel 54 Teoloyucan. Centraliza información académica, convocatorias, capacitaciones para el trabajo, recursos educativos digitales y orientación rápida en una aplicación web estática impulsada por `data.json`.
 
