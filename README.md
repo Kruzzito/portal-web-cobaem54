@@ -1,25 +1,26 @@
-# 🏫 Portal Web Institucional - COBAEM Plantel 54
-🌐 **Demo en vivo:** [https://kruzzito.github.io/portal-web-cobaem54/](https://kruzzito.github.io/portal-web-cobaem54/)
+# 🏫 COBAEM Plantel 54 Teoloyucan — Portal Institucional
 
-Plataforma web institucional responsiva diseñada y desarrollada para el **Colegio de Bachilleres del Estado de México (COBAEM) - Plantel 54, Teoloyucan**, como proyecto de estadía profesional.
+🌐 **Demo en vivo:** [https://kruzzito.github.io/cobaem-plantel54-portal-web/](https://kruzzito.github.io/cobaem-plantel54-portal-web/)
 
-## 🎯 Objetivo del Proyecto
-Brindar a la comunidad académica (estudiantes, docentes y aspirantes) un canal digital moderno, accesible y de fácil navegación para consultar información institucional, trámites y oferta educativa.
+Portal web institucional y guía informativa para aspirantes, estudiantes y comunidad del Colegio de Bachilleres del Estado de México (COBAEM) Plantel 54 Teoloyucan. Centraliza información académica, convocatorias, capacitaciones para el trabajo, recursos educativos digitales y orientación rápida en una aplicación web estática impulsada por `data.json`.
 
-## ✨ Características Principales
-* **Arquitectura Dinámica Basada en Datos (`data.json`):** Separación de contenido y lógica de presentación; la información institucional se renderiza dinámicamente desde un archivo JSON centralizado.
-* **Carrusel Multimedia Dinámico:** Galería alimentada automáticamente desde `assets/carrusel`.
-* **Diseño Responsivo (Mobile-First):** Adaptable a dispositivos móviles, tabletas y computadoras de escritorio sin dependencias de frameworks externos.
+## ✨ Módulos y Funcionalidades
 
-## 🛠️ Tecnologías Utilizadas
-* **Frontend:** HTML5, CSS3, JavaScript (ES6+ / Vanilla JS)
-* **Arquitectura:** Componentes modulares reutilizables
-* **Despliegue / Hosting:** Google Firebase
+* **Inicio:** Carrusel dinámico con acceso directo a publicaciones en Facebook y pie de foto en todas las diapositivas, tarjetas interactivas de beneficios que abren un modal con botón **Aceptar**, cintillos institucionales y mapa de ubicación del plantel.
+* **Nosotros:** Reseña histórica, misión, visión, valores y horarios de atención escolar cargados desde `data.json`.
+* **Capacitaciones:** Detalle de las áreas de formación laboral (*Laboratorista Químico* y *Contabilidad*) con acceso a su programa de estudios.
+* **Recursos Digitales:** Directorio de plataformas educativas gratuitas para el apoyo académico y aprendizaje autónomo.
+* **Inscripciones y Asistente Virtual:** Acordeones desplegables con convocatorias, requisitos, fechas clave, preguntas frecuentes y canales de contacto, junto con un asistente de consulta rápida basado en la información del plantel.
+* **Navegación Responsiva:** Encabezado adaptable con botón del logotipo institucional que conserva su proporción y menú lateral deslizable desde la izquierda en dispositivos móviles, con cierre al volver a pulsar el logo, seleccionar una sección o hacer clic fuera.
 
-## 📂 Estructura del Proyecto
+## 📁 Estructura del Proyecto
+
 ```text
-├── index.html          # Estructura principal
-├── ztyle.css           # Hojas de estilo y diseño responsivo
-├── app.js              # Lógica, renderizado dinámico y componentes modulares
-├── data.json           # Base de datos centralizada del contenido del portal
-└── assets/             # Recursos multimedia, logotipos y carpeta carrusel/
+cobaem-plantel54-portal-web/
+├── index.html
+├── ztyle.css
+├── app.js
+├── data.json
+└── assets/
+    ├── carrusel/
+    └── img/
