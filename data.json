@@ -1,196 +1,196 @@
 {
-"plantel": {
-"nombreInstitucion": "Colegio de Bachilleres del Estado de México",
-"nombrePlantel": "Plantel 54 Teoloyucan",
-"cintilloSuperior": "Inscríbete con nosotros, somos tu mejor opción",
-"cintilloMapa": "Atrévete a conocernos",
-"mapaEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3754.9232632775825!2d-99.19316102498122!3d19.758414630195656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d2207f9a7ef041%3A0x293abe5f59f7ae9!2sCOLEGIO%20DE%20BACHILLERES%20DEL%20ESTADO%20DE%20M%C3%89XICO!5e0!3m2!1sen!2smx!4v1731566297827!5m2!1sen!2smx"
-},
-"carrusel": [
-{
-"imagen": "assets/carrusel/imagen1.jpg",
-"alt": "Proyecto de reforestación",
-"descripcion": "El proyecto de reforestación tiene colaboración con personal municipal de la dirección de medio ambiente y ecología del municipio de Teoloyucan, integrándose en la carpeta del PROYECTO TRANSVERSAL del COBAEM 54 plantel Teoloyucan.",
-"url": "https://www.facebook.com/cobaem.teoloyucan.7/posts/pfbid08iDppUQCQXd7MJXMgysqZQyD2AdKqPHxdgxLFjdPXqcAdkzAEbq3bxBFu9RQKkszl?locale=es_LA"
-},
-{
-"imagen": "assets/carrusel/imagen2.jpg",
-"alt": "Rehabilitación bordo del río chiquito",
-"descripcion": "Incluyendo las acciones en la carpeta PAEC, se inició la reforestación y rehabilitación del bordo del río chiquito en el área perimetral del plantel.",
-"url": "https://www.facebook.com/cobaem.teoloyucan.7/posts/pfbid022ci2eT4fgRdTv5f8CkWAwbQeK2AFHAWNFmeiKR4Jo1NY2WNc36bxaB5cVym2URuFl?locale=es_LA"
-},
-{
-"imagen": "assets/carrusel/imagen3.jpg",
-"alt": "Homenaje turno vespertino",
-"descripcion": "Para que una bandera flamee en un mástil, es necesario izarla; en el plantel 54 Teoloyucan hacemos el homenaje correspondiente, en donde se da la bienvenida a todos los grupos del turno vespertino.",
-"url": "https://www.facebook.com/cobaem.teoloyucan.7/posts/pfbid0CuKkNr5co77yxqQPwerBBd3yxrzK7hHeyiFKnZR4tiVsMm7eXhAQTsHDAngN1ZW2l?locale=es_LA"
-},
-{
-"imagen": "assets/carrusel/imagen4.jpg",
-"alt": "Plática motivacional París 2024",
-"descripcion": "Tenemos el honor de recibir a Naomi Alejandra Ortiz Méndez, atleta paralímpica que participó en París 2024 en la disciplina de natación, quien brindó una plática motivacional para los alumnos en nuestro plantel.",
-"url": "https://www.facebook.com/cobaem.teoloyucan.7/posts/pfbid0HXeqvoTsoJZYTsXW2HbyGKpLvPFrpswYfVfsQaLbGNwcRkL9xAU4XoxMoZ17WxhAl?locale=es_LA"
-}
-],
-"beneficios": [
-{
-"imagen": "assets/img/calidad.png",
-"alt": "Calidad educativa",
-"mensaje": "Somos una escuela pública del nivel medio superior con un excelente nivel académico."
-},
-{
-"imagen": "assets/img/beca.png",
-"alt": "Becas",
-"mensaje": "Si tienes buen promedio tienes la posibilidad de adquirir una beca con la cual se te descuenta un porcentaje del 25% al 100% de tu pago de reinscripción."
-},
-{
-"imagen": "assets/img/crecimiento.png",
-"alt": "Crecimiento académico",
-"mensaje": "Gracias a que estamos incorporados a la SEP y que brindamos una formación académica de calidad a través del Plan de Estudios del Bachillerato General, podrás acceder a cualquier institución de educación superior del país."
-},
-{
-"imagen": "assets/img/diploma.png",
-"alt": "Diploma y certificado",
-"mensaje": "Al concluir tus estudios de nivel medio superior con nosotros obtendrás tu certificado de bachillerato y un diploma que avala la capacitación para el trabajo que elegiste."
-}
-],
-"nosotros": {
-"titulo": "Nuestra Historia",
-"parrafos": [
-"El Colegio de Bachilleres del Estado de México es una institución con amplia trayectoria de servicio creada el 28 de junio de 1996 con el fin de ampliar el acceso de la juventud mexiquense al nivel de estudios medio superior.",
-"El 01 de octubre del año 2011, el Lic. Enrique Olascoaga Carbajal, asume la Dirección General del Colegio de Bachilleres del Estado de México. En esa fecha, el Colegio tenía presencia en 53 municipios del Estado y contaba con 51 planteles escolarizados, así como con 18 centros EMSAD. El 07 de noviembre del año 2011 iniciaron operaciones 4 nuevos planteles, siendo estos: Axapusco, Coatepec Harinas, Teoloyucan y Toluca IV.",
-"El plantel 54 de Teoloyucan fue inaugurado el 14 de octubre del 2016 y se encuentra ubicado en Avenida Reforma s/n, Barrio Axalpa; Teoloyucan, Estado de México."
-],
-"mision": "Impartir educación de nivel medio superior de calidad con un enfoque integral, humanista y científico, formando bachilleres competentes para continuar estudios superiores o incorporarse al sector productivo.",
-"vision": "Ser una institución educativa reconocida por su excelencia académica, innovación y compromiso social en el municipio de Teoloyucan y el Estado de México.",
-"valores": "Responsabilidad, respeto, honestidad, equidad y compromiso ambiental.",
-"horarioAtencion": "Lunes a Viernes de 8:00 a 18:00 hrs."
-},
-"capacitaciones": [
-{
-"claseCss": "laboratorista",
-"nombre": "Laboratorista",
-"imagen": "assets/img/laboratorista.PNG",
-"pdfUrl": "https://dgb.sep.gob.mx/storage/recursos/2024/07/ER6ET9FzrW-Laboratorista-Qu%C3%ADmico-Componente-de-Formaci%C3%B3n-Laboral.pdf",
-"descripcion": "Tiene como propósito que el estudiantado desarrolle habilidades para la manipulación de materiales, reactivos y equipo de laboratorio que le permitan responder como auxiliares en los diferentes laboratorios químicos; o continuar con sus estudios en el nivel superior."
-},
-{
-"claseCss": "contabilidad",
-"nombre": "Contabilidad",
-"imagen": "assets/img/contador.PNG",
-"pdfUrl": "https://dgb.sep.gob.mx/storage/recursos/2024/07/zGEjtgWvUM-Contabilidad.pdf",
-"descripcion": "Tiene como propósito que el estudiantado desarrolle habilidades para la clasificación de entidades económicas, registros contables, elaboración de estados financieros, cálculo de costos, nómina, contribuciones y el desarrollo del plan de negocios; o continuar con sus estudios en el nivel superior."
-}
-],
-"recursosDigitales": [
-{
-"nombre": "Duolingo",
-"logo": "assets/img/duolingo.png",
-"url": "https://www.duolingo.com",
-"descripcion": "Aprende un idioma de manera fácil y divertida con Duolingo"
-},
-{
-"nombre": "Aprende.org",
-"logo": "assets/img/aprende.png",
-"url": "https://aprende.org/",
-"descripcion": "Realiza un curso de manera gratuita y al concluir obtén tu certificado en aprende.org"
-},
-{
-"nombre": "Khan Academy",
-"logo": "assets/img/logo-khan.png",
-"url": "https://es.khanacademy.org/",
-"descripcion": "Mejora tus habilidades escolares con Khan Academy"
-},
-{
-"nombre": "Cursa",
-"logo": "assets/img/cursa.png",
-"url": "https://cursa.app/es",
-"descripcion": "Realiza un curso de manera gratuita y al concluir obtén tu certificado en la aplicación de Cursa"
-}
-],
-"inscripciones": {
-"convocatorias": [
-{
-"titulo": "Convocatoria COMIPEMS",
-"iframeUrl": "https://ceneval.edu.mx/examenes-ingreso-exani_i/"
-},
-{
-"titulo": "Convocatoria 103 MUNICIPIOS",
-"iframeUrl": "https://retys.edomex.gob.mx/cedulainfo/354#"
-}
-],
-"imagenRequisitos": "assets/img/requisitos.PNG",
-"fechasClave": [
-{
-"periodo": "Febrero - Marzo",
-"descripcion": "Publicación de Convocatoria y Pre-registro de aspirantes de nuevo ingreso."
-},
-{
-"periodo": "Junio",
-"descripcion": "Aplicación de examen de asignación para nivel medio superior."
-},
-{
-"periodo": "Julio - Agosto",
-"descripcion": "Publicación de resultados, entrega de documentos e inscripciones en el plantel."
-}
-],
-"urlCalendarioOficial": "https://cobaem.edomex.gob.mx/",
-"preguntasFrecuentes": [
-{
-"pregunta": "¿Qué turnos maneja el Plantel 54 Teoloyucan?",
-"respuesta": "Contamos con turno Matutino y turno Vespertino para brindar mayor cobertura a los estudiantes de la región."
-},
-{
-"pregunta": "¿En qué semestre se elige la capacitación para el trabajo?",
-"respuesta": "A partir del tercer semestre los alumnos eligen entre nuestras dos capacitaciones: Laboratorista Químico o Contabilidad."
-},
-{
-"pregunta": "¿Cómo funcionan las becas por promedio?",
-"respuesta": "Si mantienes un buen promedio académico, puedes solicitar una beca interna que descuenta desde el 25% hasta el 100% en tu pago de reinscripción semestral, además de ser compatible con la Beca Universal Benito Juárez."
-},
-{
-"pregunta": "¿El certificado tiene validez oficial?",
-"respuesta": "Sí, estamos incorporados a la SEP bajo el Plan de Estudios del Bachillerato General, por lo que al egresar puedes ingresar a cualquier universidad pública o privada del país."
-}
-]
-},
-"contactoYFooter": {
-"whatsappNumero": "5515789219",
-"whatsappMensajeFlotante": "Hola, me gustaría pedir informes sobre el COBAEM Plantel 54 Teoloyucan",
-"facebookNombre": "Cobaem Teoloyucan",
-"facebookUrl": "https://www.facebook.com/cobaem.teoloyucan.7?locale=es_LA",
-"ubicacionMapsUrl": "https://maps.app.goo.gl/bk9nbbfHAogtWhVv5",
-"emergencias": [
-{
-"nombre": "Seguridad pública",
-"telefono": "5939140025"
-},
-{
-"nombre": "Bomberos",
-"telefono": "5939143991"
-},
-{
-"nombre": "Locatel",
-"telefono": "5556581111"
-}
-],
-"redApoyo": [
-{
-"nombre": "Centro de Integración Juvenil A.C.",
-"url": "http://www.cij.org.mx/"
-},
-{
-"nombre": "Comisión Nacional Contra las Adicciones",
-"url": "https://www.gob.mx/salud%7Cconadic/"
-},
-{
-"nombre": "Instituto Mexiquense de la Juventud",
-"url": "https://imej.edomex.gob.mx/"
-},
-{
-"nombre": "Instituto de Salud del Estado de México. Servicios Amigables",
-"url": "https://salud.edomex.gob.mx/isem/servicios_amigables"
-}
-]
-}
+  "plantel": {
+    "nombreInstitucion": "Colegio de Bachilleres del Estado de México",
+    "nombrePlantel": "Plantel 54 Teoloyucan",
+    "cintilloSuperior": "Inscríbete con nosotros, somos tu mejor opción",
+    "cintilloMapa": "Atrévete a conocernos",
+    "mapaEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3754.9232632775825!2d-99.19316102498122!3d19.758414630195656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d2207f9a7ef041%3A0x293abe5f59f7ae9!2sCOLEGIO%20DE%20BACHILLERES%20DEL%20ESTADO%20DE%20M%C3%89XICO!5e0!3m2!1sen!2smx!4v1731566297827!5m2!1sen!2smx"
+  },
+  "carrusel": [
+    {
+      "imagen": "assets/carrusel/imagen1.jpg",
+      "alt": "Proyecto de reforestación",
+      "descripcion": "El proyecto de reforestación tiene colaboración con personal municipal de la dirección de medio ambiente y ecología del municipio de Teoloyucan, integrándose en la carpeta del PROYECTO TRANSVERSAL del COBAEM 54 plantel Teoloyucan.",
+      "url": "https://www.facebook.com/cobaem.teoloyucan.7/posts/pfbid08iDppUQCQXd7MJXMgysqZQyD2AdKqPHxdgxLFjdPXqcAdkzAEbq3bxBFu9RQKkszl?locale=es_LA"
+    },
+    {
+      "imagen": "assets/carrusel/imagen2.jpg",
+      "alt": "Rehabilitación bordo del río chiquito",
+      "descripcion": "Incluyendo las acciones en la carpeta PAEC, se inició la reforestación y rehabilitación del bordo del río chiquito en el área perimetral del plantel.",
+      "url": "https://www.facebook.com/cobaem.teoloyucan.7/posts/pfbid022ci2eT4fgRdTv5f8CkWAwbQeK2AFHAWNFmeiKR4Jo1NY2WNc36bxaB5cVym2URuFl?locale=es_LA"
+    },
+    {
+      "imagen": "assets/carrusel/imagen3.jpg",
+      "alt": "Homenaje turno vespertino",
+      "descripcion": "Para que una bandera flamee en un mástil, es necesario izarla; en el plantel 54 Teoloyucan hacemos el homenaje correspondiente, en donde se da la bienvenida a todos los grupos del turno vespertino.",
+      "url": "https://www.facebook.com/cobaem.teoloyucan.7/posts/pfbid0CuKkNr5co77yxqQPwerBBd3yxrzK7hHeyiFKnZR4tiVsMm7eXhAQTsHDAngN1ZW2l?locale=es_LA"
+    },
+    {
+      "imagen": "assets/carrusel/imagen4.jpg",
+      "alt": "Plática motivacional París 2024",
+      "descripcion": "Tenemos el honor de recibir a Naomi Alejandra Ortiz Méndez, atleta paralímpica que participó en París 2024 en la disciplina de natación, quien brindó una plática motivacional para los alumnos en nuestro plantel.",
+      "url": "https://www.facebook.com/cobaem.teoloyucan.7/posts/pfbid0HXeqvoTsoJZYTsXW2HbyGKpLvPFrpswYfVfsQaLbGNwcRkL9xAU4XoxMoZ17WxhAl?locale=es_LA"
+    }
+  ],
+  "beneficios": [
+    {
+      "imagen": "assets/img/calidad.png",
+      "alt": "Calidad educativa",
+      "mensaje": "Somos una escuela pública del nivel medio superior con un excelente nivel académico."
+    },
+    {
+      "imagen": "assets/img/beca.png",
+      "alt": "Becas",
+      "mensaje": "Si tienes buen promedio tienes la posibilidad de adquirir una beca con la cual se te descuenta un porcentaje del 25% al 100% de tu pago de reinscripción."
+    },
+    {
+      "imagen": "assets/img/crecimiento.png",
+      "alt": "Crecimiento académico",
+      "mensaje": "Gracias a que estamos incorporados a la SEP y que brindamos una formación académica de calidad a través del Plan de Estudios del Bachillerato General, podrás acceder a cualquier institución de educación superior del país."
+    },
+    {
+      "imagen": "assets/img/diploma.png",
+      "alt": "Diploma y certificado",
+      "mensaje": "Al concluir tus estudios de nivel medio superior con nosotros obtendrás tu certificado de bachillerato y un diploma que avala la capacitación para el trabajo que elegiste."
+    }
+  ],
+  "nosotros": {
+    "titulo": "Nuestra Historia",
+    "parrafos": [
+      "El Colegio de Bachilleres del Estado de México es una institución con amplia trayectoria de servicio creada el 28 de junio de 1996 con el fin de ampliar el acceso de la juventud mexiquense al nivel de estudios medio superior.",
+      "El 01 de octubre del año 2011, el Lic. Enrique Olascoaga Carbajal, asume la Dirección General del Colegio de Bachilleres del Estado de México. En esa fecha, el Colegio tenía presencia en 53 municipios del Estado y contaba con 51 planteles escolarizados, así como con 18 centros EMSAD. El 07 de noviembre del año 2011 iniciaron operaciones 4 nuevos planteles, siendo estos: Axapusco, Coatepec Harinas, Teoloyucan y Toluca IV.",
+      "El plantel 54 de Teoloyucan fue inaugurado el 14 de octubre del 2016 y se encuentra ubicado en Avenida Reforma s/n, Barrio Axalpa; Teoloyucan, Estado de México."
+    ],
+    "mision": "Impartir educación de nivel medio superior de calidad con un enfoque integral, humanista y científico, formando bachilleres competentes para continuar estudios superiores o incorporarse al sector productivo.",
+    "vision": "Ser una institución educativa reconocida por su excelencia académica, innovación y compromiso social en el municipio de Teoloyucan y el Estado de México.",
+    "valores": "Responsabilidad, respeto, honestidad, equidad y compromiso ambiental.",
+    "horarioAtencion": "Lunes a Viernes de 8:00 a 18:00 hrs."
+  },
+  "capacitaciones": [
+    {
+      "claseCss": "laboratorista",
+      "nombre": "Laboratorista",
+      "imagen": "assets/img/laboratorista.png",
+      "pdfUrl": "https://dgb.sep.gob.mx/storage/recursos/2024/07/ER6ET9FzrW-Laboratorista-Qu%C3%ADmico-Componente-de-Formaci%C3%B3n-Laboral.pdf",
+      "descripcion": "Tiene como propósito que el estudiantado desarrolle habilidades para la manipulación de materiales, reactivos y equipo de laboratorio que le permitan responder como auxiliares en los diferentes laboratorios químicos; o continuar con sus estudios en el nivel superior."
+    },
+    {
+      "claseCss": "contabilidad",
+      "nombre": "Contabilidad",
+      "imagen": "assets/img/contador.png",
+      "pdfUrl": "https://dgb.sep.gob.mx/storage/recursos/2024/07/zGEjtgWvUM-Contabilidad.pdf",
+      "descripcion": "Tiene como propósito que el estudiantado desarrolle habilidades para la clasificación de entidades económicas, registros contables, elaboración de estados financieros, cálculo de costos, nómina, contribuciones y el desarrollo del plan de negocios; o continuar con sus estudios en el nivel superior."
+    }
+  ],
+  "recursosDigitales": [
+    {
+      "nombre": "Duolingo",
+      "logo": "assets/img/duolingo.png",
+      "url": "https://www.duolingo.com",
+      "descripcion": "Aprende un idioma de manera fácil y divertida con Duolingo"
+    },
+    {
+      "nombre": "Aprende.org",
+      "logo": "assets/img/aprende.png",
+      "url": "https://aprende.org/",
+      "descripcion": "Realiza un curso de manera gratuita y al concluir obtén tu certificado en aprende.org"
+    },
+    {
+      "nombre": "Khan Academy",
+      "logo": "assets/img/logo-khan.png",
+      "url": "https://es.khanacademy.org/",
+      "descripcion": "Mejora tus habilidades escolares con Khan Academy"
+    },
+    {
+      "nombre": "Cursa",
+      "logo": "assets/img/cursa.png",
+      "url": "https://cursa.app/es",
+      "descripcion": "Realiza un curso de manera gratuita y al concluir obtén tu certificado en la aplicación de Cursa"
+    }
+  ],
+  "inscripciones": {
+    "convocatorias": [
+      {
+        "titulo": "Convocatoria COMIPEMS",
+        "iframeUrl": "https://ceneval.edu.mx/examenes-ingreso-exani_i/"
+      },
+      {
+        "titulo": "Convocatoria 103 MUNICIPIOS",
+        "iframeUrl": "https://retys.edomex.gob.mx/cedulainfo/354#"
+      }
+    ],
+    "imagenRequisitos": "assets/img/requisitos.png",
+    "fechasClave": [
+      {
+        "periodo": "Febrero - Marzo",
+        "descripcion": "Publicación de Convocatoria y Pre-registro de aspirantes de nuevo ingreso."
+      },
+      {
+        "periodo": "Junio",
+        "descripcion": "Aplicación de examen de asignación para nivel medio superior."
+      },
+      {
+        "periodo": "Julio - Agosto",
+        "descripcion": "Publicación de resultados, entrega de documentos e inscripciones en el plantel."
+      }
+    ],
+    "urlCalendarioOficial": "https://cobaem.edomex.gob.mx/",
+    "preguntasFrecuentes": [
+      {
+        "pregunta": "¿Qué turnos maneja el Plantel 54 Teoloyucan?",
+        "respuesta": "Contamos con turno Matutino y turno Vespertino para brindar mayor cobertura a los estudiantes de la región."
+      },
+      {
+        "pregunta": "¿En qué semestre se elige la capacitación para el trabajo?",
+        "respuesta": "A partir del tercer semestre los alumnos eligen entre nuestras dos capacitaciones: Laboratorista Químico o Contabilidad."
+      },
+      {
+        "pregunta": "¿Cómo funcionan las becas por promedio?",
+        "respuesta": "Si mantienes un buen promedio académico, puedes solicitar una beca interna que descuenta desde el 25% hasta el 100% en tu pago de reinscripción semestral, además de ser compatible con la Beca Universal Benito Juárez."
+      },
+      {
+        "pregunta": "¿El certificado tiene validez oficial?",
+        "respuesta": "Sí, estamos incorporados a la SEP bajo el Plan de Estudios del Bachillerato General, por lo que al egresar puedes ingresar a cualquier universidad pública o privada del país."
+      }
+    ]
+  },
+  "contactoYFooter": {
+    "whatsappNumero": "551234567788",
+    "whatsappMensajeFlotante": "Hola, me gustaría pedir informes sobre el COBAEM Plantel 54 Teoloyucan",
+    "facebookNombre": "Cobaem Teoloyucan",
+    "facebookUrl": "https://www.facebook.com/cobaem.teoloyucan.7?locale=es_LA",
+    "ubicacionMapsUrl": "https://maps.app.goo.gl/bk9nbbfHAogtWhVv5",
+    "emergencias": [
+      {
+        "nombre": "Seguridad pública",
+        "telefono": "5939140025"
+      },
+      {
+        "nombre": "Bomberos",
+        "telefono": "5939143991"
+      },
+      {
+        "nombre": "Locatel",
+        "telefono": "5556581111"
+      }
+    ],
+    "redApoyo": [
+      {
+        "nombre": "Centro de Integración Juvenil A.C.",
+        "url": "http://www.cij.org.mx/"
+      },
+      {
+        "nombre": "Comisión Nacional Contra las Adicciones",
+        "url": "https://www.gob.mx/salud%7Cconadic/"
+      },
+      {
+        "nombre": "Instituto Mexiquense de la Juventud",
+        "url": "https://imej.edomex.gob.mx/"
+      },
+      {
+        "nombre": "Instituto de Salud del Estado de México. Servicios Amigables",
+        "url": "https://salud.edomex.gob.mx/isem/servicios_amigables"
+      }
+    ]
+  }
 }

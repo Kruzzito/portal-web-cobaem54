@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="es">
 
+<!-- =====================================================================
+     SECCIÓN 1: METADATOS, SEO Y HOJAS DE ESTILO
+     ===================================================================== -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,33 +16,42 @@
 
 <body>
 
-  <!-- Modal de bienvenida -->
+  <!-- =====================================================================
+       SECCIÓN 2: MODAL DE BIENVENIDA INICIAL
+       ===================================================================== -->
   <div id="bienvenida"></div>
   <div id="mensaje">
     <p>¡Bienvenido!</p>
     <p>¡Inscríbete con nosotros!</p>
-    <button class="btncon" onclick="cerrarMensaje()">Continuar</button>
+    <button type="button" class="btncon" onclick="cerrarMensaje()">Continuar</button>
   </div>
 
-  <!-- Encabezado y navegación -->
+  <!-- =====================================================================
+       SECCIÓN 3: ENCABEZADO INSTITUCIONAL Y BARRA DE NAVEGACIÓN
+       ===================================================================== -->
   <header class="encabezado">
     <div class="logos">
-      <div class="menu-icon" onclick="toggleMenu()">
-        <img src="assets/img/logo-coba.ico" alt="Menú" />
-      </div>
+      <!-- Botón disparador del menú lateral en vista móvil (usa logo-coba.png sin perder proporción) -->
+      <button type="button" class="menu-icon" id="btnMenuMovil" onclick="toggleMenu(event)" aria-label="Abrir o cerrar menú de navegación" aria-expanded="false" aria-controls="menuNavegacion">
+        <img src="assets/img/logo-coba.png" alt="Menú COBAEM" />
+      </button>
+
       <div class="logoCoba">
         <img src="assets/img/logo-coba.png" alt="Logo COBAEM" />
       </div>
+
       <div class="logoLetra">
         <div class="letraUno" id="headerInstitucion">Colegio de Bachilleres del Estado de México</div>
         <div class="letraDos" id="headerPlantel">Plantel 54 Teoloyucan</div>
       </div>
+
       <div class="logoEdomex">
         <img src="assets/img/logo-edomex.png" alt="Logo Estado de México" />
       </div>
     </div>
 
-    <nav class="navigation">
+    <!-- Navegación principal (se desliza desde la izquierda en pantallas pequeñas) -->
+    <nav class="navigation" id="menuNavegacion" aria-label="Navegación principal">
       <a class="nav ini pagina-actual" href="#inicio" onclick="cambiarSeccion('inicio', this); return false;">Inicio</a>
       <a class="nav nos" href="#nosotros" onclick="cambiarSeccion('nosotros', this); return false;">Nosotros</a>
       <a class="nav cap" href="#capacitaciones" onclick="cambiarSeccion('capacitaciones', this); return false;">Capacitaciones</a>
@@ -48,59 +60,78 @@
     </nav>
   </header>
 
+  <!-- Fondo atenuado para cierre al hacer clic fuera del menú lateral -->
+  <div id="backdropMenu" class="menu-backdrop" onclick="cerrarMenu()"></div>
+
+  <!-- =====================================================================
+       SECCIÓN 4: CONTENIDO PRINCIPAL POR VISTAS (SPA)
+       ===================================================================== -->
   <main>
-    <!-- ================= SECCIÓN 1: INICIO ================= -->
+
+    <!-- -------------------------------------------------------------------
+         SUBSECCIÓN 4.1: VISTA INICIO (CARRUSEL, BENEFICIOS Y MAPA)
+         ------------------------------------------------------------------- -->
     <section id="seccion-inicio" class="seccion-vista activa">
+      <!-- Carrusel de imágenes -->
       <div class="carrusel-container">
-        <button class="anterior" aria-label="Anterior">&#8592;</button>
+        <button type="button" class="anterior" aria-label="Imagen anterior">&#8592;</button>
         <div class="carrusel" id="carruselSlides"></div>
-        <button class="siguiente" aria-label="Siguiente">&#8594;</button>
+        <button type="button" class="siguiente" aria-label="Siguiente imagen">&#8594;</button>
         <div class="carrusel-indicadores" id="carruselIndicadores"></div>
       </div>
 
+      <!-- Cintillo superior -->
       <div class="mensajedos"><span id="cintilloSuperior">Inscríbete con nosotros, somos tu mejor opción</span></div>
 
+      <!-- Tarjetas de beneficios (el mensaje se muestra en modal superpuesto al hacer clic) -->
       <div class="section" id="beneficiosContainer"></div>
 
-      <div id="textoindex">Haz clic sobre cualquiera de las imágenes superiores para conocer nuestros beneficios.</div>
-
+      <!-- Cintillo y mapa del plantel -->
       <div class="mensajedos"><span id="cintilloMapa">Atrévete a conocernos</span></div>
       <div class="mapa-contenedor" id="mapaContainer">
         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3754.9232632775825!2d-99.19316102498122!3d19.758414630195656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d2207f9a7ef041%3A0x293abe5f59f7ae9!2sCOLEGIO%20DE%20BACHILLERES%20DEL%20ESTADO%20DE%20M%C3%89XICO!5e0!3m2!1sen!2smx!4v1731566297827!5m2!1sen!2smx" width="100%" height="420" style="border:0; display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </section>
 
-    <!-- ================= SECCIÓN 2: NOSOTROS ================= -->
+    <!-- -------------------------------------------------------------------
+         SUBSECCIÓN 4.2: VISTA NOSOTROS
+         ------------------------------------------------------------------- -->
     <section id="seccion-nosotros" class="seccion-vista">
       <div class="contenedor-nosotros" id="nosotrosContainer"></div>
     </section>
 
-    <!-- ================= SECCIÓN 3: CAPACITACIONES ================= -->
+    <!-- -------------------------------------------------------------------
+         SUBSECCIÓN 4.3: VISTA CAPACITACIONES
+         ------------------------------------------------------------------- -->
     <section id="seccion-capacitaciones" class="seccion-vista">
       <div class="capacitaciones" id="capacitacionesContainer"></div>
     </section>
 
-    <!-- ================= SECCIÓN 4: RECURSOS DIGITALES ================= -->
+    <!-- -------------------------------------------------------------------
+         SUBSECCIÓN 4.4: VISTA RECURSOS DIGITALES
+         ------------------------------------------------------------------- -->
     <section id="seccion-recursos" class="seccion-vista">
       <div class="contentarjetas" id="recursosContainer"></div>
     </section>
 
-    <!-- ================= SECCIÓN 5: INSCRIPCIONES ================= -->
+    <!-- -------------------------------------------------------------------
+         SUBSECCIÓN 4.5: VISTA INSCRIPCIONES, ACORDEONES Y ASISTENTE VIRTUAL
+         ------------------------------------------------------------------- -->
     <section id="seccion-inscripciones" class="seccion-vista">
       <div class="conteninscripciones">
-        <button class="buttoninsc" id="toggleButtonuno"> + Convocatoria</button>
+        <button type="button" class="buttoninsc" id="toggleButtonuno"> + Convocatoria</button>
         <div id="infoBoxuno" class="hidden"></div>
 
-        <button class="buttoninsc" id="toggleButtondos"> + Requisitos</button>
+        <button type="button" class="buttoninsc" id="toggleButtondos"> + Requisitos</button>
         <div id="infoBoxdos" class="hidden"></div>
 
-        <button class="buttoninsc" id="toggleButtonFechas"> + Fechas Clave y Calendario Escolar</button>
+        <button type="button" class="buttoninsc" id="toggleButtonFechas"> + Fechas Clave y Calendario Escolar</button>
         <div id="infoBoxFechas" class="hidden"></div>
 
-        <button class="buttoninsc" id="toggleButtonFaq"> + Preguntas Frecuentes (FAQ)</button>
+        <button type="button" class="buttoninsc" id="toggleButtonFaq"> + Preguntas Frecuentes (FAQ)</button>
         <div id="infoBoxFaq" class="hidden"></div>
 
-        <button class="buttoninsc" id="toggleButtontres"> + Comunícate con nosotros</button>
+        <button type="button" class="buttoninsc" id="toggleButtontres"> + Comunícate con nosotros</button>
         <div id="infoBoxtres" class="hidden"></div>
 
         <!-- Asistente Virtual con IA para Preguntas -->
@@ -133,17 +164,32 @@
         </div>
       </div>
     </section>
+
   </main>
 
-  <!-- Botones flotantes (Subir y WhatsApp) -->
+  <!-- =====================================================================
+       SECCIÓN 5: MODAL SUPERPUESTO PARA MENSAJE DE BENEFICIOS
+       ===================================================================== -->
+  <div id="beneficioBackdrop" class="beneficio-backdrop hidden" onclick="cerrarModalBeneficio()"></div>
+  <div id="beneficioModal" class="beneficio-modal hidden" role="dialog" aria-modal="true" aria-labelledby="beneficioModalTitulo">
+    <h3 id="beneficioModalTitulo">Beneficio Institucional</h3>
+    <p id="beneficioModalTexto"></p>
+    <button type="button" class="btn-aceptar-beneficio" onclick="cerrarModalBeneficio()">Aceptar</button>
+  </div>
+
+  <!-- =====================================================================
+       SECCIÓN 6: BOTONES FLOTANTES (SUBIR AL INICIO Y WHATSAPP)
+       ===================================================================== -->
   <div class="botones-flotantes">
-    <button id="btnSubir" class="btn-flotante btn-subir" onclick="subirArriba()" title="Subir al inicio" aria-label="Subir">&#8593;</button>
-    <a id="btnWhatsappFlotante" href="https://wa.me/5515789219?text=Hola,%20me%20gustar%C3%ADa%20pedir%20informes%20sobre%20el%20COBAEM%20Plantel%2054%20Teoloyucan" target="_blank" class="btn-flotante btn-whatsapp" title="Envíanos un WhatsApp" aria-label="WhatsApp">
+    <button type="button" id="btnSubir" class="btn-flotante btn-subir" onclick="subirArriba()" title="Subir al inicio" aria-label="Subir">&#8593;</button>
+    <a id="btnWhatsappFlotante" href="https://wa.me/5515789219?text=Hola,%20me%20gustar%C3%ADa%20pedir%20informes%20sobre%20el%20COBAEM%20Plantel%2054%20Teoloyucan" target="_blank" rel="noopener noreferrer" class="btn-flotante btn-whatsapp" title="Envíanos un WhatsApp" aria-label="WhatsApp">
       <img src="assets/img/whats.png" alt="WhatsApp" />
     </a>
   </div>
 
-  <!-- Pie de página institucional -->
+  <!-- =====================================================================
+       SECCIÓN 7: PIE DE PÁGINA INSTITUCIONAL Y SCRIPTS
+       ===================================================================== -->
   <footer id="footerContainer"></footer>
 
   <script src="app.js"></script>

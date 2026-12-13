@@ -1,7 +1,10 @@
-/* ==========================================================================
-   VARIABLES GLOBALES Y CARGA DE DATA.JSON
-   ========================================================================== */
+/* =====================================================================
+   SECCIÓN 1: ESTADO GLOBAL Y CONFIGURACIÓN INICIAL
+   ===================================================================== */
 let datosSitio = null;
+let slides = [];
+let contador = 0;
+let intervaloCarrusel = null;
 
 window.addEventListener("DOMContentLoaded", async () => {
     try {
@@ -11,7 +14,6 @@ window.addEventListener("DOMContentLoaded", async () => {
 
         await cargarYRenderizarDatos();
 
-        // Abrir sección directamente si viene en el hash de la URL (#nosotros, #capacitaciones, etc.)
         const hashActual = window.location.hash.replace("#", "");
         if (hashActual && document.getElementById("seccion-" + hashActual)) {
             const enlace = document.querySelector(`.navigation a[href="#${hashActual}"]`);
@@ -20,6 +22,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 
         inicializarAcordeones();
         inicializarBotonSubir();
+        inicializarCierreGlobalTecladoYFuera();
     } catch (err) {
         console.error("Error al inicializar la aplicación:", err);
     }
@@ -32,7 +35,7 @@ async function cargarYRenderizarDatos() {
         datosSitio = await resp.json();
 
         renderizarPlantel(datosSitio.plantel);
-        await renderizarCarruselDinamico(datosSitio.carrusel || []);
+        await renderizarCarruselDinamico(datosSitio.carrusel || [], datosSitio.contactoYFooter);
         renderizarBeneficios(datosSitio.beneficios || []);
         renderizarNosotros(datosSitio.nosotros);
         renderizarCapacitaciones(datosSitio.capacitaciones || []);
@@ -44,9 +47,9 @@ async function cargarYRenderizarDatos() {
     }
 }
 
-/* ==========================================================================
-   RENDERIZADO DE CADA SECCIÓN DESDE DATA.JSON
-   ========================================================================== */
+/* =====================================================================
+   SECCIÓN 2: RENDERIZADO DE PLANTEL Y CARRUSEL (FACEBOOK + PIE DE FOTO)
+   ===================================================================== */
 function renderizarPlantel(plantel) {
     if (!plantel) return;
     const elInst = document.getElementById("headerInstitucion");
@@ -62,7 +65,6 @@ function renderizarPlantel(plantel) {
     if (elMapa && plantel.mapaEmbedUrl) elMapa.src = plantel.mapaEmbedUrl;
 }
 
-// Detecta si una imagen existe en assets/carrusel/
 function verificarImagenExiste(url) {
     return new Promise((resolve) => {
         const img = new Image();
@@ -72,17 +74,20 @@ function verificarImagenExiste(url) {
     });
 }
 
-async function renderizarCarruselDinamico(slidesConfigurados) {
+async function renderizarCarruselDinamico(slidesConfigurados, contacto) {
     const contenedorSlides = document.getElementById("carruselSlides");
     if (!contenedorSlides) return;
 
+    const urlFacebookGeneral =
+        contacto?.facebookUrl || "https://www.facebook.com/cobaem.teoloyucan.7?locale=es_LA";
+    const textoPiePorDefecto =
+        "Comunidad y actividades académicas del COBAEM Plantel 54 Teoloyucan. Visita nuestra página oficial de Facebook.";
+
     const listaFinal = [...slidesConfigurados];
     const rutasRegistradas = new Set(
-        listaFinal.map(s => s.imagen.toLowerCase())
+        listaFinal.map(s => (s.imagen || "").toLowerCase())
     );
 
-    // Escanea automáticamente imágenes adicionales en assets/carrusel/
-    // Soporta nombres como imagen1.jpg..imagen20.jpg o 1.jpg..20.jpg (.jpg, .jpeg, .png, .webp)
     const prefijos = ["imagen", ""];
     const extensiones = ["jpg", "jpeg", "png", "webp"];
     const promesasBusqueda = [];
@@ -105,17 +110,27 @@ async function renderizarCarruselDinamico(slidesConfigurados) {
         listaFinal.push({
             imagen: ruta,
             alt: `Actividad escolar ${listaFinal.length + idx + 1}`,
-            descripcion: "",
-            url: ""
+            descripcion: textoPiePorDefecto,
+            url: urlFacebookGeneral
         });
     });
 
-    contenedorSlides.innerHTML = listaFinal.map(slide => {
-        const pie = slide.descripcion ? `<div class="slide-caption">${slide.descripcion}</div>` : "";
-        const contenidoImg = `<img src="${slide.imagen}" alt="${slide.alt || 'Imagen del plantel'}" />${pie}`;
+    contenedorSlides.innerHTML = listaFinal.map((slide, idx) => {
+        const enlaceDestino = (slide.url && slide.url.trim()) ? slide.url.trim() : urlFacebookGeneral;
+        const textoPie = (slide.descripcion && slide.descripcion.trim())
+            ? slide.descripcion.trim()
+            : textoPiePorDefecto;
+        const textoAlt = slide.alt || `Actividad del plantel ${idx + 1}`;
+
         return `
             <div class="slide">
-                ${slide.url ? `<a target="_blank" href="${slide.url}">${contenidoImg}</a>` : contenidoImg}
+                <a class="slide-link" href="${enlaceDestino}" target="_blank" rel="noopener noreferrer">
+                    <img src="${slide.imagen}" alt="${textoAlt}" />
+                    <div class="slide-caption">
+                        <span>${textoPie}</span><br />
+                        <span class="slide-caption-cta">Ver publicación en Facebook &#8599;</span>
+                    </div>
+                </a>
             </div>
         `;
     }).join("");
@@ -123,25 +138,69 @@ async function renderizarCarruselDinamico(slidesConfigurados) {
     inicializarCarrusel();
 }
 
+/* =====================================================================
+   SECCIÓN 3: RENDERIZADO DE BENEFICIOS Y MODAL CON BOTÓN "ACEPTAR"
+   ===================================================================== */
 function renderizarBeneficios(beneficios) {
     const contenedor = document.getElementById("beneficiosContainer");
     if (!contenedor) return;
 
-    contenedor.innerHTML = beneficios.map((item) => `
+    contenedor.innerHTML = beneficios.map((item, idx) => `
         <div class="buenas">
-            <div class="sectimag" data-mensaje="${item.mensaje.replace(/"/g, '&quot;')}">
+            <div class="sectimag" role="button" tabindex="0" data-indice="${idx}" aria-label="Ver información de ${item.alt || 'beneficio'}">
                 <img src="${item.imagen}" class="image" alt="${item.alt || 'Beneficio'}" />
             </div>
         </div>
     `).join("");
 
     contenedor.querySelectorAll(".sectimag").forEach(tarjeta => {
-        tarjeta.addEventListener("click", function () {
-            showText(this.getAttribute("data-mensaje"), this);
+        const abrirDesdeTarjeta = () => {
+            const idx = Number(tarjeta.getAttribute("data-indice"));
+            const item = beneficios[idx];
+            if (!item) return;
+
+            contenedor.querySelectorAll(".sectimag").forEach(el => el.classList.remove("seleccionado"));
+            tarjeta.classList.add("seleccionado");
+
+            abrirModalBeneficio(
+                item.alt || "Beneficio Institucional",
+                item.mensaje || ""
+            );
+        };
+
+        tarjeta.addEventListener("click", abrirDesdeTarjeta);
+        tarjeta.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                abrirDesdeTarjeta();
+            }
         });
     });
 }
 
+function abrirModalBeneficio(titulo, mensaje) {
+    const modal = document.getElementById("beneficioModal");
+    const backdrop = document.getElementById("beneficioBackdrop");
+    const elTitulo = document.getElementById("beneficioModalTitulo");
+    const elTexto = document.getElementById("beneficioModalTexto");
+
+    if (elTitulo) elTitulo.textContent = titulo;
+    if (elTexto) elTexto.textContent = mensaje;
+    if (backdrop) backdrop.classList.remove("hidden");
+    if (modal) modal.classList.remove("hidden");
+}
+
+function cerrarModalBeneficio() {
+    const modal = document.getElementById("beneficioModal");
+    const backdrop = document.getElementById("beneficioBackdrop");
+
+    if (modal) modal.classList.add("hidden");
+    if (backdrop) backdrop.classList.add("hidden");
+}
+
+/* =====================================================================
+   SECCIÓN 4: RENDERIZADO DE NOSOTROS, CAPACITACIONES Y RECURSOS
+   ===================================================================== */
 function renderizarNosotros(nosotros) {
     const contenedor = document.getElementById("nosotrosContainer");
     if (!contenedor || !nosotros) return;
@@ -175,7 +234,7 @@ function renderizarCapacitaciones(capacitaciones) {
     if (!contenedor) return;
 
     contenedor.innerHTML = capacitaciones.map(cap => `
-        <a target="_blank" href="${cap.pdfUrl || '#'}">
+        <a target="_blank" rel="noopener noreferrer" href="${cap.pdfUrl || '#'}">
             <div class="${cap.claseCss || 'laboratorista'}">
                 <div class="imagcapac">
                     <img src="${cap.imagen}" alt="${cap.nombre}" />
@@ -195,7 +254,7 @@ function renderizarRecursos(recursos) {
 
     const clasesOrden = ["uno", "dos", "tre", "cua"];
     contenedor.innerHTML = recursos.map((rec, idx) => `
-        <a target="_blank" href="${rec.url}">
+        <a target="_blank" rel="noopener noreferrer" href="${rec.url}">
             <div class="tarjeta ${clasesOrden[idx % clasesOrden.length]}">
                 <div class="imgrecurso"><img src="${rec.logo}" alt="${rec.nombre || 'Recurso digital'}" /></div>
                 <div class="nomrecurso"><p>${rec.descripcion}</p></div>
@@ -204,10 +263,12 @@ function renderizarRecursos(recursos) {
     `).join("");
 }
 
+/* =====================================================================
+   SECCIÓN 5: RENDERIZADO DE INSCRIPCIONES Y PIE DE PÁGINA
+   ===================================================================== */
 function renderizarInscripciones(inscripciones, contacto) {
     if (!inscripciones) return;
 
-    // 1. Convocatorias
     const boxUno = document.getElementById("infoBoxuno");
     if (boxUno) {
         boxUno.innerHTML = (inscripciones.convocatorias || []).map(conv => `
@@ -218,7 +279,6 @@ function renderizarInscripciones(inscripciones, contacto) {
         `).join("");
     }
 
-    // 2. Requisitos
     const boxDos = document.getElementById("infoBoxdos");
     if (boxDos && inscripciones.imagenRequisitos) {
         boxDos.innerHTML = `
@@ -228,7 +288,6 @@ function renderizarInscripciones(inscripciones, contacto) {
         `;
     }
 
-    // 3. Fechas clave
     const boxFechas = document.getElementById("infoBoxFechas");
     if (boxFechas) {
         const itemsFechas = (inscripciones.fechasClave || []).map(f => `
@@ -242,13 +301,12 @@ function renderizarInscripciones(inscripciones, contacto) {
             <div class="fechas-grid">${itemsFechas}</div>
             ${inscripciones.urlCalendarioOficial ? `
                 <div style="text-align: center; margin-top: 15px;">
-                    <a href="${inscripciones.urlCalendarioOficial}" target="_blank" class="btn-calendario">Consultar Portal Oficial COBAEM</a>
+                    <a href="${inscripciones.urlCalendarioOficial}" target="_blank" rel="noopener noreferrer" class="btn-calendario">Consultar Portal Oficial COBAEM</a>
                 </div>
             ` : ""}
         `;
     }
 
-    // 4. Preguntas Frecuentes (FAQ)
     const boxFaq = document.getElementById("infoBoxFaq");
     if (boxFaq) {
         const itemsFaq = (inscripciones.preguntasFrecuentes || []).map(faq => `
@@ -261,17 +319,16 @@ function renderizarInscripciones(inscripciones, contacto) {
         boxFaq.innerHTML = `<div class="faq-lista">${itemsFaq}</div>`;
     }
 
-    // 5. Comunícate con nosotros
     const boxTres = document.getElementById("infoBoxtres");
     if (boxTres && contacto) {
         const waLimpio = (contacto.whatsappNumero || "").replace(/\D/g, "");
         boxTres.innerHTML = `
             <div class="redes-inscripcion">
-                <a target="_blank" class="mensajered" href="https://wa.me/${waLimpio}">
+                <a target="_blank" rel="noopener noreferrer" class="mensajered" href="https://wa.me/${waLimpio}">
                     <img class="imginsc" src="assets/img/whats.png" alt="WhatsApp" />
                     <span>WhatsApp (${contacto.whatsappNumero})</span>
                 </a>
-                <a target="_blank" class="mensajered" href="${contacto.facebookUrl}">
+                <a target="_blank" rel="noopener noreferrer" class="mensajered" href="${contacto.facebookUrl}">
                     <img class="imginsc" src="assets/img/face.png" alt="Facebook" />
                     <span>Facebook</span>
                 </a>
@@ -284,14 +341,12 @@ function renderizarFooterYFlotante(contacto) {
     if (!contacto) return;
     const waLimpio = (contacto.whatsappNumero || "").replace(/\D/g, "");
 
-    // Actualizar botón flotante de WhatsApp
     const btnWa = document.getElementById("btnWhatsappFlotante");
     if (btnWa) {
         const textoEncoded = encodeURIComponent(contacto.whatsappMensajeFlotante || "Hola, solicito informes");
         btnWa.href = `https://wa.me/${waLimpio}?text=${textoEncoded}`;
     }
 
-    // Actualizar Footer completo
     const footer = document.getElementById("footerContainer");
     if (!footer) return;
 
@@ -300,16 +355,16 @@ function renderizarFooterYFlotante(contacto) {
     `).join("");
 
     const apoyoHtml = (contacto.redApoyo || []).map(ap => `
-        <div class="conteapo"><a target="_blank" href="${ap.url}">${ap.nombre}</a></div>
+        <div class="conteapo"><a target="_blank" rel="noopener noreferrer" href="${ap.url}">${ap.nombre}</a></div>
     `).join("");
 
     footer.innerHTML = `
         <div class="contenedor">
             <div class="contacto">
                 <h4>Contacto</h4>
-                <div><a target="_blank" class="contred" href="https://wa.me/${waLimpio}"><img class="imgcont" src="assets/img/whats.png" alt="WhatsApp" /><span>${contacto.whatsappNumero}</span></a></div>
-                <div><a target="_blank" class="contred" href="${contacto.facebookUrl}"><img class="imgcont" src="assets/img/face.png" alt="Facebook" /><span>${contacto.facebookNombre}</span></a></div>
-                <div><a target="_blank" class="contred" href="${contacto.ubicacionMapsUrl}"><img class="imgcont" src="assets/img/maps.png" alt="Ubicación" /><span>Ubicación</span></a></div>
+                <div><a target="_blank" rel="noopener noreferrer" class="contred" href="https://wa.me/${waLimpio}"><img class="imgcont" src="assets/img/whats.png" alt="WhatsApp" /><span>${contacto.whatsappNumero}</span></a></div>
+                <div><a target="_blank" rel="noopener noreferrer" class="contred" href="${contacto.facebookUrl}"><img class="imgcont" src="assets/img/face.png" alt="Facebook" /><span>${contacto.facebookNombre}</span></a></div>
+                <div><a target="_blank" rel="noopener noreferrer" class="contred" href="${contacto.ubicacionMapsUrl}"><img class="imgcont" src="assets/img/maps.png" alt="Ubicación" /><span>Ubicación</span></a></div>
             </div>
         </div>
         <div class="contenedor">
@@ -327,9 +382,9 @@ function renderizarFooterYFlotante(contacto) {
     `;
 }
 
-/* ==========================================================================
-   MODAL DE BIENVENIDA, MENÚ, CARRUSEL, ACORDEONES Y CHAT IA
-   ========================================================================== */
+/* =====================================================================
+   SECCIÓN 6: MODAL BIENVENIDA, MENÚ LATERAL IZQUIERDO Y NAVEGACIÓN
+   ===================================================================== */
 function cerrarMensaje() {
     const mensaje = document.getElementById("mensaje");
     const bienvenida = document.getElementById("bienvenida");
@@ -338,41 +393,77 @@ function cerrarMensaje() {
     sessionStorage.setItem("bienvenidaVista", "true");
 }
 
-function toggleMenu() {
-    const navLinks = document.querySelector('.navigation');
-    if (navLinks) navLinks.classList.toggle('active');
+function establecerEstadoMenu(abierto) {
+    const navLinks = document.getElementById("menuNavegacion");
+    const backdrop = document.getElementById("backdropMenu");
+    const botonMenu = document.getElementById("btnMenuMovil");
+
+    if (navLinks) navLinks.classList.toggle("active", abierto);
+    if (backdrop) backdrop.classList.toggle("activo", abierto);
+    if (botonMenu) botonMenu.setAttribute("aria-expanded", String(abierto));
+}
+
+function toggleMenu(event) {
+    if (event) event.stopPropagation();
+    const navLinks = document.getElementById("menuNavegacion");
+    const estaAbierto = Boolean(navLinks && navLinks.classList.contains("active"));
+    establecerEstadoMenu(!estaAbierto);
+}
+
+function cerrarMenu() {
+    establecerEstadoMenu(false);
+}
+
+function inicializarCierreGlobalTecladoYFuera() {
+    document.addEventListener("click", (event) => {
+        const navLinks = document.getElementById("menuNavegacion");
+        const botonMenu = document.getElementById("btnMenuMovil");
+        if (!navLinks || !navLinks.classList.contains("active")) return;
+
+        const clicDentroMenu = navLinks.contains(event.target);
+        const clicEnBoton = botonMenu ? botonMenu.contains(event.target) : false;
+
+        if (!clicDentroMenu && !clicEnBoton) {
+            cerrarMenu();
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            cerrarMenu();
+            cerrarModalBeneficio();
+        }
+    });
 }
 
 function cambiarSeccion(nombreSeccion, elementoEnlace) {
-    document.querySelectorAll('.seccion-vista').forEach(sec => sec.classList.remove('activa'));
+    document.querySelectorAll(".seccion-vista").forEach(sec => sec.classList.remove("activa"));
 
-    const seccionDestino = document.getElementById('seccion-' + nombreSeccion);
-    if (seccionDestino) seccionDestino.classList.add('activa');
+    const seccionDestino = document.getElementById("seccion-" + nombreSeccion);
+    if (seccionDestino) seccionDestino.classList.add("activa");
 
-    document.querySelectorAll('.navigation .nav').forEach(nav => nav.classList.remove('pagina-actual'));
-    if (elementoEnlace) elementoEnlace.classList.add('pagina-actual');
+    document.querySelectorAll(".navigation .nav").forEach(nav => nav.classList.remove("pagina-actual"));
+    if (elementoEnlace) elementoEnlace.classList.add("pagina-actual");
 
     if (window.location.hash !== "#" + nombreSeccion) {
         history.replaceState(null, null, "#" + nombreSeccion);
     }
 
-    const navLinks = document.querySelector('.navigation');
-    if (navLinks && navLinks.classList.contains('active')) navLinks.classList.remove('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    cerrarMenu();
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-let slides = [];
-let contador = 0;
-let intervaloCarrusel = null;
-
+/* =====================================================================
+   SECCIÓN 7: CARRUSEL, ACORDEONES Y BOTÓN SUBIR
+   ===================================================================== */
 function mostrarSlide(indice) {
     if (!slides || slides.length === 0) return;
-    slides[contador].classList.remove('activa');
+    slides[contador].classList.remove("activa");
     contador = (indice + slides.length) % slides.length;
-    slides[contador].classList.add('activa');
+    slides[contador].classList.add("activa");
 
-    const indicadores = document.querySelectorAll('#carruselIndicadores .indicador-punto');
-    indicadores.forEach((punto, idx) => punto.classList.toggle('activo', idx === contador));
+    const indicadores = document.querySelectorAll("#carruselIndicadores .indicador-punto");
+    indicadores.forEach((punto, idx) => punto.classList.toggle("activo", idx === contador));
 }
 
 function iniciarAutoplay() {
@@ -381,26 +472,26 @@ function iniciarAutoplay() {
 }
 
 function inicializarCarrusel() {
-    slides = Array.from(document.querySelectorAll('.slide'));
+    slides = Array.from(document.querySelectorAll(".slide"));
     if (slides.length === 0) return;
 
     contador = 0;
-    slides.forEach(s => s.classList.remove('activa'));
-    slides[contador].classList.add('activa');
+    slides.forEach(s => s.classList.remove("activa"));
+    slides[contador].classList.add("activa");
 
-    const btnAnterior = document.querySelector('.anterior');
-    const btnSiguiente = document.querySelector('.siguiente');
-    const contenedor = document.querySelector('.carrusel-container');
-    const contenedorIndicadores = document.getElementById('carruselIndicadores');
+    const btnAnterior = document.querySelector(".anterior");
+    const btnSiguiente = document.querySelector(".siguiente");
+    const contenedor = document.querySelector(".carrusel-container");
+    const contenedorIndicadores = document.getElementById("carruselIndicadores");
 
     if (contenedorIndicadores) {
-        contenedorIndicadores.innerHTML = '';
+        contenedorIndicadores.innerHTML = "";
         slides.forEach((_, idx) => {
-            const punto = document.createElement('button');
-            punto.type = 'button';
-            punto.className = 'indicador-punto' + (idx === 0 ? ' activo' : '');
-            punto.setAttribute('aria-label', `Ir a imagen ${idx + 1}`);
-            punto.addEventListener('click', () => {
+            const punto = document.createElement("button");
+            punto.type = "button";
+            punto.className = "indicador-punto" + (idx === 0 ? " activo" : "");
+            punto.setAttribute("aria-label", `Ir a imagen ${idx + 1}`);
+            punto.addEventListener("click", () => {
                 mostrarSlide(idx);
                 iniciarAutoplay();
             });
@@ -443,14 +534,6 @@ function inicializarCarrusel() {
     iniciarAutoplay();
 }
 
-function showText(text, elemento) {
-    const cajaTexto = document.getElementById('textoindex');
-    if (cajaTexto) cajaTexto.innerText = text;
-
-    document.querySelectorAll('.sectimag').forEach(item => item.classList.remove('seleccionado'));
-    if (elemento) elemento.classList.add('seleccionado');
-}
-
 function configurarBotonAcordeon(idBoton, idCaja, textoBase) {
     const boton = document.getElementById(idBoton);
     const caja = document.getElementById(idCaja);
@@ -477,7 +560,7 @@ function inicializarAcordeones() {
 }
 
 function subirArriba() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function inicializarBotonSubir() {
@@ -489,23 +572,13 @@ function inicializarBotonSubir() {
     }, { passive: true });
 }
 
-/* ==========================================================================
-   ASISTENTE VIRTUAL CON IA ALIMENTADO DINÁMICAMENTE CON DATA.JSON
-   ========================================================================== */
-function construirContextoIA() {
-    if (!datosSitio) {
-        return "Eres el Asistente Virtual del COBAEM Plantel 54 Teoloyucan.";
-    }
-    return `Eres el Asistente Virtual oficial del ${datosSitio.plantel?.nombreInstitucion} - ${datosSitio.plantel?.nombrePlantel}.
-Responde siempre en español de forma amable, clara y breve usando únicamente los datos oficiales del plantel:
-${JSON.stringify(datosSitio)}`;
-}
-
+/* =====================================================================
+   SECCIÓN 8: ASISTENTE VIRTUAL CON BASE EN DATA.JSON
+   ===================================================================== */
 function obtenerRespuestaLocalInteligente(pregunta) {
     const q = pregunta.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const wa = datosSitio?.contactoYFooter?.whatsappNumero || "5515789219";
 
-    // Buscar coincidencia directa en las Preguntas Frecuentes de data.json
     const faqs = datosSitio?.inscripciones?.preguntasFrecuentes || [];
     for (const item of faqs) {
         const pregNorm = item.pregunta.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -529,29 +602,6 @@ function obtenerRespuestaLocalInteligente(pregunta) {
     return `Gracias por tu consulta sobre el <strong>${datosSitio?.plantel?.nombrePlantel || "Plantel 54 Teoloyucan"}</strong>. Para atención personalizada comunícate al WhatsApp <strong>${wa}</strong> (${datosSitio?.nosotros?.horarioAtencion || "Lunes a Viernes"}).`;
 }
 
-async function consultarGeminiIA(pregunta) {
-    const apiKey = typeof window !== "undefined" && window.GEMINI_API_KEY ? window.GEMINI_API_KEY : "";
-    if (!apiKey) return obtenerRespuestaLocalInteligente(pregunta);
-
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const payload = {
-        systemInstruction: { parts: [{ text: construirContextoIA() }] },
-        contents: [{ role: "user", parts: [{ text: pregunta }] }],
-        generationConfig: { temperature: 0.4, maxOutputTokens: 300 }
-    };
-
-    const respuesta = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-    });
-
-    if (!respuesta.ok) throw new Error(`Error HTTP ${respuesta.status}`);
-    const data = await respuesta.json();
-    const textoIA = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    return textoIA ? textoIA.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>") : obtenerRespuestaLocalInteligente(pregunta);
-}
-
 function agregarMensajeChat(texto, remitente, esTemporal = false) {
     const contenedor = document.getElementById("iaChatMensajes");
     if (!contenedor) return null;
@@ -566,7 +616,7 @@ function agregarMensajeChat(texto, remitente, esTemporal = false) {
     return burbuja;
 }
 
-async function procesarPreguntaIA(textoPregunta) {
+function procesarPreguntaIA(textoPregunta) {
     const limpia = (textoPregunta || "").trim();
     if (!limpia) return;
 
@@ -577,21 +627,14 @@ async function procesarPreguntaIA(textoPregunta) {
     if (input) input.value = "";
     if (boton) boton.disabled = true;
 
-    agregarMensajeChat("Escribiendo respuesta...", "bot", true);
+    const escribiendo = agregarMensajeChat("Escribiendo respuesta...", "bot", true);
 
-    try {
-        const respuestaFinal = await consultarGeminiIA(limpia);
-        const escribiendo = document.getElementById("iaMensajeEscribiendo");
-        if (escribiendo) escribiendo.remove();
-        agregarMensajeChat(respuestaFinal, "bot");
-    } catch (err) {
-        const escribiendo = document.getElementById("iaMensajeEscribiendo");
+    setTimeout(() => {
         if (escribiendo) escribiendo.remove();
         agregarMensajeChat(obtenerRespuestaLocalInteligente(limpia), "bot");
-    } finally {
         if (boton) boton.disabled = false;
         if (input) input.focus();
-    }
+    }, 220);
 }
 
 function manejarEnvioIA(event) {
